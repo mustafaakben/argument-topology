@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use this app in teaching or research, please cite it.
+title: Argument Topology
+type: software
+version: 0.21.0
+abstract: A small, standalone argument-mapping app for thinking, teaching and AI agents.
+authors:
+  - family-names: Akben
+    given-names: Mustafa
+    affiliation: Elon University
+    orcid: https://orcid.org/0000-0001-7382-9184
+keywords:
+  - argument mapping
+  - critical thinking
+  - education
+license: MIT
+repository-code: https://github.com/mustafaakben/argument-topology

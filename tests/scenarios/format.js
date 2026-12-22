@@ -72,4 +72,13 @@ module.exports =
         'Schools: what now?|See https://example.org|But (maybe): this is text|It is late',
       plain.nodes
     );
+    const guide = fs.readFileSync(path.join(root, 'docs/FORMAT.md'), 'utf8'),
+      missing = Object.keys(WORDS).filter(w => !guide.includes('`' + w + '`'));
+    ok('the guide covers every word', !missing.length, missing);
+    const shown = readText(guide.split('```')[1]);
+    ok(
+      'the guide example reads as described',
+      shown.title === 'Later school start' && shown.nodes.length === 6 && shown.edges.length === 6,
+      shown
+    );
   };
