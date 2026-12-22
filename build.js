@@ -52,8 +52,15 @@ const styles = STYLES.map(n => read(`css/${n}.css`))
   .join('')
   .replace('{{inter.woff2}}', () => fs.readFileSync(src('css/inter.woff2')).toString('base64'));
 const scripts = SCRIPTS.map(n => read(`js/${n}.js`)).join('');
+// The logo takes its colour from the page, so it works in light and dark.
+const asset = f => fs.readFileSync(path.join(__dirname, 'assets', f), 'utf8').trim();
+const logo = asset('logo.svg')
+  .replace(/ (xmlns|color)="[^"]*"/g, '')
+  .replace('<svg', '<svg class="logo" aria-hidden="true"');
 const page = read('page.html')
   .replace('{{styles}}\n', () => styles)
+  .replace('{{icon}}', () => encodeURIComponent(asset('icon.svg')))
+  .replaceAll('{{logo}}', () => logo)
   .replace('{{scripts}}\n', () => scripts);
 
 // The skill's checker carries a copy of the format rules, so its folder works on its own.

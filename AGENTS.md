@@ -28,6 +28,7 @@ npm run format   tidies the code
 | Path | What it is |
 |---|---|
 | `src/page.html` | The page itself |
+| `assets/` | Logo, app icon and README pictures |
 | `src/css/`, `src/js/` | Styles and scripts, one topic per file |
 | `src/js/format.js` | The text format. No page code, so tools can reuse it |
 | `skills/argument-map/` | The skill for agents. `check.js` is built from `src/`; edit `src/skill/check.js` |
@@ -43,6 +44,7 @@ npm run format   tidies the code
 - No libraries inside the app. Ask before adding any dependency.
 - Never rename the browser storage names in `src/js/core.js`; people's maps live there.
 - A new feature comes with a test. A bug fix comes with a test that failed before it.
+- Commit messages describe the change and nothing else. No AI signatures, co-author lines or session links.
 - Never commit passwords, keys or student work. This repository is public.
 
 ## Working side by side

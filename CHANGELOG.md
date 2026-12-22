@@ -8,6 +8,7 @@ What changed, newest first. Versions follow [semantic versioning](https://semver
 - Every kind of note and link now survives a trip through text and back.
 - Copied text starts with the map's title.
 - Updating the app keeps your maps, settings and versions. Work from the earlier single files is found on first open.
+- New logo and browser-tab icon: contour lines, the shape of an argument.
 - Maps open from a plain text file, or from a link that carries the map inside it.
 - Maps made from text are drawn as a tree, with every idea beside what it belongs to.
 - New skill for AI agents, with a checker that finds mistakes in a map.

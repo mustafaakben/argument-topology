@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Argument Topology</title>
+<link rel="icon" href="data:image/svg+xml,{{icon}}">
 <!-- Embedded so this page needs no internet: Inter font 5.3.2 (c) The Inter Project Authors, SIL Open Font License 1.1 (openfontlicense.org), and 13 Tabler Icons 3.61.0 (c) Pawel Kuna, MIT License. -->
 <style>
 {{styles}}
@@ -11,6 +12,7 @@
 <body>
 <header id="top">
 <h1 class="srOnly">Argument Topology</h1>
+{{logo}}
 <input id="name" aria-label="Map title" title="Rename this map" value="Untitled argument"><span id="saved" role="status"></span>
 <div class="grow"></div>
 <button id="add" class="topaction" title="Add a note (N)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Note</span></button>
@@ -26,7 +28,7 @@
 <button id="more" title="View and help" aria-label="View and help" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
 <button id="present" class="topaction primary" title="Present step by step (P)"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.500Z"/></svg><span>Present</span></button>
 </header>
-<main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty"><strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Type it as text</button><button id="startReading">Start from a reading</button></div></div></main>
+<main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty">{{logo}}<strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Type it as text</button><button id="startReading">Start from a reading</button></div></div></main>
 <div hidden id="floatBar"></div><input hidden id="inlineLabel" aria-label="Connection label"><button id="exitZen">Exit full screen</button><button hidden id="unfocus">Exit focus · Esc</button>
 <dialog id="help"><h2>Keyboard shortcuts</h2><div class="keys">
 <section><h3>Build</h3><p><kbd>N</kbd> New note</p><p><kbd>Tab</kbd> Add a reason</p><p><kbd>Enter</kbd> Add another like this</p><p><kbd>F2</kbd> Edit selected note</p><p><kbd>C</kbd> Connect</p><p><kbd>L</kbd> Tidy layout</p><p><kbd>K</kbd> Check my argument</p><p><kbd>X</kbd> What if this is wrong?</p><p><kbd>R</kbd> Reading</p></section>

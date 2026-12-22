@@ -1,8 +1,12 @@
+<img src="assets/icon.svg" width="72" alt="">
+
 # Argument Topology
 
 **See the shape of an argument.** Map your point, the reasons behind it, and the objections against it.
 
 A small, free app for thinking, teaching and discussion. It is one web page: no account, nothing to install.
+
+![A small map: two reasons and an objection around one conclusion](assets/screenshot.png)
 
 ## Start
 
