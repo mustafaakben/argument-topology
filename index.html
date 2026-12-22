@@ -1249,6 +1249,10 @@ textarea {
   gap: 4px;
   padding: 0 14px;
 }
+/* These live in the ••• menu. While one is in use, its button appears here so it is easy to leave. */
+#top :is(#connect, #whatif):not(.active) {
+  display: none;
+}
 #top .topaction {
   display: flex;
   gap: 7px;
@@ -1440,7 +1444,7 @@ kbd {
 }
 #guide {
   bottom: 16px;
-  max-width: calc(100vw - 290px);
+  max-width: calc(100vw - 460px);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -1455,16 +1459,14 @@ kbd {
 body:has(#guide:not([hidden])) #status {
   bottom: 78px;
 }
-@media (max-width: 1180px) {
+/* On a narrow screen the hint sits above the bottom bar; fit() leaves room for it. */
+@media (max-width: 900px) {
   #guide {
-    max-width: min(330px, calc(100vw - 36px));
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
+    max-width: calc(100vw - 36px);
     bottom: 76px;
   }
   body:has(#guide:not([hidden])) #status {
-    bottom: 23px;
+    bottom: 128px;
   }
 }
 #guide button {
@@ -1586,7 +1588,7 @@ body:has(#guide:not([hidden])) #status {
 .presenting #canvas:not(.wholeMap) :is(#groups, #edges > circle, #edges > line) {
   visibility: hidden;
 }
-@media (max-width: 1000px) {
+@media (max-width: 880px) {
   #top .topaction:not(.primary) span {
     display: none;
   }
@@ -1610,8 +1612,6 @@ body:has(#guide:not([hidden])) #status {
   #top .grow {
     flex: 0;
   }
-  #top #templates,
-  #top #layout,
   #saved {
     display: none;
   }
@@ -2241,15 +2241,7 @@ dialog h2 {
     transition: none;
   }
 }
-@media (max-width: 1200px) {
-  #top .topaction:not(.primary) span {
-    display: none;
-  }
-}
 @media (max-width: 650px) {
-  #top #whatif {
-    display: none;
-  }
   #whatBar {
     flex-wrap: wrap;
     width: 94vw;
@@ -2493,17 +2485,6 @@ dialog h2 {
   .note,
   .note.folded {
     transition: none;
-  }
-}
-@media (min-width: 1181px) {
-  body:has(#depth:not([hidden])) #guide {
-    max-width: 360px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-  body:has(#depth:not([hidden])):has(#guide:not([hidden])) #status {
-    bottom: 158px;
   }
 }
 /* ===== v009: two sides ===== */
@@ -3292,14 +3273,13 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
 <button id="add" class="topaction" title="Add a note (N)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Note</span></button>
 <button id="connect" class="topaction" title="Connect two notes (C)"><svg viewBox="0 0 24 24"><path d="M4 17 20 7m-7 0h7v7"/><circle cx="4" cy="17" r="2"/></svg><span>Connect</span></button>
 <button id="templates" class="topaction" title="Start from an argument structure"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg><span>Templates</span></button>
-<button id="layout" class="topaction" title="Tidy the map automatically (L)"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 12h4m0-6v12m0-12h4m-4 12h4"/></svg><span>Tidy</span></button>
 <button id="check" class="topaction" title="Questions that strengthen your argument (K)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Check</span></button>
 <button id="whatif" class="topaction" title="See what falls if an idea is wrong (X)"><svg viewBox="0 0 24 24"><path d="M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M8.600 8.600 19 19M8.600 15.400 19 5"/></svg><span>What if</span></button>
 <div class="grow"></div>
 <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
 <button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 <button id="file" class="topaction" title="Open, save and share" aria-haspopup="menu"><svg viewBox="0 0 24 24"><path d="M14 3v5h5M6 3h8l5 5v13H6z"/></svg><span>File</span></button>
-<button id="more" title="View and help" aria-label="View and help" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
+<button id="more" title="More tools and help" aria-label="More tools and help" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
 <button id="present" class="topaction primary" title="Present step by step (P)"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.500Z"/></svg><span>Present</span></button>
 </header>
 <main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M32 6C48 6 59 17 58 33C57 49 46 58 31 58C16 58 6 47 6 32C6 17 17 6 32 6Z"/><path d="M35 18C44 18 48 25 47 34C46 43 39 47 31 47C23 47 18 41 19 33C20 24 27 18 35 18Z"/></g><circle cx="34" cy="32" r="6.5" fill="currentColor"/></svg><strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Type it as text</button><button id="startReading">Start from a reading</button></div></div></main>
@@ -4601,12 +4581,13 @@ function fit() {
     r = Math.max(...g.map(n => n.x + n.w)),
     t = Math.min(...g.map(n => n.y)),
     b = Math.max(...g.map(n => n.y + n.h));
+  const foot = $('guide').offsetWidth && innerWidth <= 900 ? 60 : 0;
   view.z = Math.max(
     0.15,
-    Math.min(1.1, (canvas.clientWidth - 120) / Math.max(1, r - l), (canvas.clientHeight - 130) / Math.max(1, b - t))
+    Math.min(1.1, (canvas.clientWidth - 120) / Math.max(1, r - l), (canvas.clientHeight - 130 - foot) / Math.max(1, b - t))
   );
   view.x = (canvas.clientWidth - (r - l) * view.z) / 2 - l * view.z;
-  view.y = (canvas.clientHeight - (b - t) * view.z) / 2 - t * view.z;
+  view.y = (canvas.clientHeight - foot - (b - t) * view.z) / 2 - t * view.z;
   transform();
   persist();
 }
@@ -5075,14 +5056,14 @@ function graphvizPositions(engine, items, links, algorithm, direction) {
     });
 }
 
+let tidying = false;
 async function autoLayout(direction, preview = false, scope = null) {
   if (scope === null && argumentNames().length && !preview) {
     layoutMenu(120, 70);
     return;
   }
-  const btn = $('layout');
   if (preview) {
-    if (!nodes.length || btn.disabled) return;
+    if (!nodes.length || tidying) return;
   } else {
     finishEdit();
     if (depth < 2) setDepth(2, false);
@@ -5090,7 +5071,7 @@ async function autoLayout(direction, preview = false, scope = null) {
       status('Add notes or import a topology first.');
       return;
     }
-    if (btn.disabled) return;
+    if (tidying) return;
     if (
       prepared?.mode === direction &&
       prepared.scope === scope &&
@@ -5102,7 +5083,7 @@ async function autoLayout(direction, preview = false, scope = null) {
       applyPlan(plan);
       return;
     }
-    btn.disabled = true;
+    tidying = true;
     status('Arranging notes…');
   }
   try {
@@ -5194,7 +5175,7 @@ async function autoLayout(direction, preview = false, scope = null) {
     if (!preview) status('Could not arrange notes.');
     console.error(err);
   } finally {
-    if (!preview) btn.disabled = false;
+    if (!preview) tidying = false;
   }
 }
 function applyPlan({ scope, items, positions, usedCDN, engineName, mode }) {
@@ -5460,10 +5441,10 @@ function graphvizMenu(x, y, scope) {
     ['Circo · circular', () => autoLayout('gv:circo:LR', false, scope), null, null, 'gv:circo:LR', scope]
   ]);
 }
-$('layout').onclick = e => {
-  const b = e.currentTarget.getBoundingClientRect();
-  layoutMenu(b.left, b.bottom + 4);
-};
+function openTidy() {
+  const b = $('more').getBoundingClientRect();
+  layoutMenu(b.right - 245, b.bottom + 4);
+}
 let picked = null,
   paths = new Map(),
   gesture = null,
@@ -8183,11 +8164,14 @@ $('more').onclick = e => {
     x = b.right - 245,
     y = b.bottom + 4;
   showMenu(x, y, [
+    ['Connect notes', () => beginConnect(selected), 'C'],
+    ['Tidy the map ›', openTidy],
+    ['What if this is wrong?', () => startWhatIf(), 'X'],
+    ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
+    null,
     ['Find notes…', openFind, 'Ctrl+F'],
     ...(filterState.q || filterState.type ? [['Clear active filter', clearFilter]] : []),
     ['All commands…', palette, 'Ctrl+K'],
-    ['What if this is wrong?', () => startWhatIf(), 'X'],
-    ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
     null,
     ...(argumentNames().length ? [['Arguments on this canvas ›', () => argumentsMenu(x, y)]] : []),
     ['Legend', toggleLegend, prefs.legend ? '✓' : ''],
@@ -8678,7 +8662,7 @@ function palette() {
       ['Templates', () => $('templates').click()],
       ['Change the structure, keep my words', () => openReshape()],
       ['Find or filter notes', openFind],
-      ['Auto layout', () => $('layout').click()],
+      ['Tidy the map', openTidy],
       ['Two sides, for and against', () => autoLayout('sides')],
       ['Arrow styles', () => connectorMenu(120, 70)],
       ['Display and interaction', () => optionsMenu(120, 70)],
@@ -9563,9 +9547,12 @@ function showGuide(reset = false) {
   const box = $('guide');
   box.hidden = prefs.guideDone;
   if (prefs.guideDone) return;
-  box.replaceChildren(uiText('strong', guideSeen.size === GUIDE.length ? 'You are ready to go' : 'Try it'));
-  for (const [k, t] of GUIDE)
-    box.append(uiText('div', (guideSeen.has(k) ? '✓  ' : '○  ') + t, guideSeen.has(k) ? 'guideStep done' : 'guideStep'));
+  // One hint at a time, so it stays a single line and out of the way.
+  const next = GUIDE.find(([k]) => !guideSeen.has(k));
+  box.replaceChildren(
+    uiText('strong', next ? 'Try it' : 'You are ready to go'),
+    ...(next ? [uiText('div', next[1], 'guideStep'), uiText('small', guideSeen.size + 1 + ' of ' + GUIDE.length)] : [])
+  );
   box.append(
     uiAction(guideSeen.size === GUIDE.length ? 'Close' : 'Skip', () => {
       prefs.guideDone = true;

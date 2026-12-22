@@ -175,11 +175,14 @@ $('more').onclick = e => {
     x = b.right - 245,
     y = b.bottom + 4;
   showMenu(x, y, [
+    ['Connect notes', () => beginConnect(selected), 'C'],
+    ['Tidy the map ›', openTidy],
+    ['What if this is wrong?', () => startWhatIf(), 'X'],
+    ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
+    null,
     ['Find notes…', openFind, 'Ctrl+F'],
     ...(filterState.q || filterState.type ? [['Clear active filter', clearFilter]] : []),
     ['All commands…', palette, 'Ctrl+K'],
-    ['What if this is wrong?', () => startWhatIf(), 'X'],
-    ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
     null,
     ...(argumentNames().length ? [['Arguments on this canvas ›', () => argumentsMenu(x, y)]] : []),
     ['Legend', toggleLegend, prefs.legend ? '✓' : ''],

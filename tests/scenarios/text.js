@@ -125,7 +125,7 @@ module.exports =
     await pg.keyboard.type('Hello');
     await pg.evaluate(() => finishEdit());
     ok('blank canvas starts a claim', await pg.evaluate(() => nodes.length === 1 && nodes[0].text === 'Hello'));
-    await pg.click('#layout');
+    await pg.evaluate(() => openTidy());
     await wait(100);
     await shot('tidymenu');
     await pg.keyboard.press('Escape');

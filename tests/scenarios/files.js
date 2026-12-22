@@ -66,7 +66,7 @@ module.exports =
     });
     ok('SVG export valid', !svg.bad && svg.markers > 1 && !svg.dangling, svg);
     await pg.evaluate(() => autoLayout('LR'));
-    await pg.waitForFunction(() => !morph && !$('layout').disabled, { timeout: 9000 });
+    await pg.waitForFunction(() => !morph && !tidying, { timeout: 9000 });
     ok(
       'offline tidy works',
       await pg.evaluate(() => {

@@ -15,7 +15,7 @@ function palette() {
       ['Templates', () => $('templates').click()],
       ['Change the structure, keep my words', () => openReshape()],
       ['Find or filter notes', openFind],
-      ['Auto layout', () => $('layout').click()],
+      ['Tidy the map', openTidy],
       ['Two sides, for and against', () => autoLayout('sides')],
       ['Arrow styles', () => connectorMenu(120, 70)],
       ['Display and interaction', () => optionsMenu(120, 70)],

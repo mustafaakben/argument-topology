@@ -613,15 +613,7 @@ dialog h2 {
     transition: none;
   }
 }
-@media (max-width: 1200px) {
-  #top .topaction:not(.primary) span {
-    display: none;
-  }
-}
 @media (max-width: 650px) {
-  #top #whatif {
-    display: none;
-  }
   #whatBar {
     flex-wrap: wrap;
     width: 94vw;
@@ -865,17 +857,6 @@ dialog h2 {
   .note,
   .note.folded {
     transition: none;
-  }
-}
-@media (min-width: 1181px) {
-  body:has(#depth:not([hidden])) #guide {
-    max-width: 360px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-  body:has(#depth:not([hidden])):has(#guide:not([hidden])) #status {
-    bottom: 158px;
   }
 }
 /* ===== v009: two sides ===== */

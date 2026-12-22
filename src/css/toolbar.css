@@ -7,6 +7,10 @@
   gap: 4px;
   padding: 0 14px;
 }
+/* These live in the ••• menu. While one is in use, its button appears here so it is easy to leave. */
+#top :is(#connect, #whatif):not(.active) {
+  display: none;
+}
 #top .topaction {
   display: flex;
   gap: 7px;
@@ -198,7 +202,7 @@ kbd {
 }
 #guide {
   bottom: 16px;
-  max-width: calc(100vw - 290px);
+  max-width: calc(100vw - 460px);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -213,16 +217,14 @@ kbd {
 body:has(#guide:not([hidden])) #status {
   bottom: 78px;
 }
-@media (max-width: 1180px) {
+/* On a narrow screen the hint sits above the bottom bar; fit() leaves room for it. */
+@media (max-width: 900px) {
   #guide {
-    max-width: min(330px, calc(100vw - 36px));
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
+    max-width: calc(100vw - 36px);
     bottom: 76px;
   }
   body:has(#guide:not([hidden])) #status {
-    bottom: 23px;
+    bottom: 128px;
   }
 }
 #guide button {
@@ -344,7 +346,7 @@ body:has(#guide:not([hidden])) #status {
 .presenting #canvas:not(.wholeMap) :is(#groups, #edges > circle, #edges > line) {
   visibility: hidden;
 }
-@media (max-width: 1000px) {
+@media (max-width: 880px) {
   #top .topaction:not(.primary) span {
     display: none;
   }
@@ -368,8 +370,6 @@ body:has(#guide:not([hidden])) #status {
   #top .grow {
     flex: 0;
   }
-  #top #templates,
-  #top #layout,
   #saved {
     display: none;
   }

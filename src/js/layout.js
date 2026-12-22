@@ -463,14 +463,14 @@ function graphvizPositions(engine, items, links, algorithm, direction) {
     });
 }
 
+let tidying = false;
 async function autoLayout(direction, preview = false, scope = null) {
   if (scope === null && argumentNames().length && !preview) {
     layoutMenu(120, 70);
     return;
   }
-  const btn = $('layout');
   if (preview) {
-    if (!nodes.length || btn.disabled) return;
+    if (!nodes.length || tidying) return;
   } else {
     finishEdit();
     if (depth < 2) setDepth(2, false);
@@ -478,7 +478,7 @@ async function autoLayout(direction, preview = false, scope = null) {
       status('Add notes or import a topology first.');
       return;
     }
-    if (btn.disabled) return;
+    if (tidying) return;
     if (
       prepared?.mode === direction &&
       prepared.scope === scope &&
@@ -490,7 +490,7 @@ async function autoLayout(direction, preview = false, scope = null) {
       applyPlan(plan);
       return;
     }
-    btn.disabled = true;
+    tidying = true;
     status('Arranging notes…');
   }
   try {
@@ -582,7 +582,7 @@ async function autoLayout(direction, preview = false, scope = null) {
     if (!preview) status('Could not arrange notes.');
     console.error(err);
   } finally {
-    if (!preview) btn.disabled = false;
+    if (!preview) tidying = false;
   }
 }
 function applyPlan({ scope, items, positions, usedCDN, engineName, mode }) {
@@ -848,7 +848,7 @@ function graphvizMenu(x, y, scope) {
     ['Circo · circular', () => autoLayout('gv:circo:LR', false, scope), null, null, 'gv:circo:LR', scope]
   ]);
 }
-$('layout').onclick = e => {
-  const b = e.currentTarget.getBoundingClientRect();
-  layoutMenu(b.left, b.bottom + 4);
-};
+function openTidy() {
+  const b = $('more').getBoundingClientRect();
+  layoutMenu(b.right - 245, b.bottom + 4);
+}

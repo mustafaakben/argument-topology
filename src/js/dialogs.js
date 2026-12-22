@@ -240,9 +240,12 @@ function showGuide(reset = false) {
   const box = $('guide');
   box.hidden = prefs.guideDone;
   if (prefs.guideDone) return;
-  box.replaceChildren(uiText('strong', guideSeen.size === GUIDE.length ? 'You are ready to go' : 'Try it'));
-  for (const [k, t] of GUIDE)
-    box.append(uiText('div', (guideSeen.has(k) ? '✓  ' : '○  ') + t, guideSeen.has(k) ? 'guideStep done' : 'guideStep'));
+  // One hint at a time, so it stays a single line and out of the way.
+  const next = GUIDE.find(([k]) => !guideSeen.has(k));
+  box.replaceChildren(
+    uiText('strong', next ? 'Try it' : 'You are ready to go'),
+    ...(next ? [uiText('div', next[1], 'guideStep'), uiText('small', guideSeen.size + 1 + ' of ' + GUIDE.length)] : [])
+  );
   box.append(
     uiAction(guideSeen.size === GUIDE.length ? 'Close' : 'Skip', () => {
       prefs.guideDone = true;

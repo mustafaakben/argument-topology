@@ -4,7 +4,7 @@ module.exports =
     const { b, pg, errs, shot, wait } = await open();
     const tidy = async m => {
       await pg.evaluate(m => autoLayout(m), m);
-      await pg.waitForFunction(() => !morph && !$('layout').disabled, { timeout: 8000 });
+      await pg.waitForFunction(() => !morph && !tidying, { timeout: 8000 });
       await wait(120);
     };
     const spots = () => pg.evaluate(() => nodes.map(n => n.x + ',' + n.y).join()),
@@ -89,11 +89,10 @@ module.exports =
     );
     ok('all 20 structures lay out cleanly', !s.length, s);
     await pg.evaluate(() => {
-      const f = [...document.querySelectorAll('#layout')][0];
       nodes = [];
       edges = [];
       addStarter();
-      $('layout').click();
+      openTidy();
     });
     await wait(200);
     await shot('tidymenu2');
