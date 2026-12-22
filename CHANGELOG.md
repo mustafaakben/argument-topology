@@ -6,7 +6,7 @@ What changed, newest first. Versions follow [semantic versioning](https://semver
 
 The first public version.
 
-**New**
+**Added**
 
 - Type an argument as text and get a map. One idea can support several others, and any map can be copied back as text.
 - Text maps are drawn as a tree, with every idea beside what it belongs to.
@@ -15,18 +15,18 @@ The first public version.
 - Five draft Walton argument schemes with critical questions, as a file to load.
 - A logo and browser-tab icon: contour lines, the shape of an argument.
 
-**Simpler**
+**Simplified**
 
 - The first screen shows Note, Templates, Check, File and Present. Connect, Tidy, What if and Reading are in the ••• menu.
 - The first-use hint is one short line and no longer covers the map.
 
-**Better on every device**
+**Devices and browsers**
 
-- Phones and tablets: the + for adding a reason is always there, and Templates fits a small screen.
-- Safari: arrows have their heads.
+- On phones and tablets, the + for adding a reason is always available and Templates fits the screen.
+- Arrowheads now display in Safari.
 - Present stays on screen in narrow windows.
 
-**Safer**
+**Saved work**
 
 - Updating the app keeps your maps, settings and versions. Work from the earlier single files is found on first open.
 

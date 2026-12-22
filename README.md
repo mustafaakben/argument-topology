@@ -1,92 +1,88 @@
-<div align="center">
-
-<img src="assets/icon.svg" width="88" alt="">
+<img src="assets/icon.svg" width="56" alt="">
 
 # Argument Topology
 
-**See the shape of an argument.**
+Argument Topology is an application for mapping arguments. It draws a claim, the reasons that support it, the evidence beneath those reasons and the objections they must answer, so that the structure of an argument can be examined, taught and disputed.
 
-Type what you think. Watch it become a map. Then try to break it.
+[Open the application](https://mustafaakben.github.io/argument-topology/) &nbsp;|&nbsp; [Download](https://github.com/mustafaakben/argument-topology/releases/latest/download/index.html) &nbsp;|&nbsp; [Documentation](docs/FORMAT.md) &nbsp;|&nbsp; [Citation](#citation)
 
-### [▶ Open the app](https://mustafaakben.github.io/argument-topology/) &nbsp;·&nbsp; [⬇ Download one file](https://github.com/mustafaakben/argument-topology/releases/latest/download/index.html)
+<img src="assets/figure-1.png" width="100%" alt="An argument map with three lines of support, one objection and a reply, leading to the conclusion that no opinion should be silenced">
 
-Free · No account · Nothing to install · Works offline
+<sub>**Figure 1.** The argument against silencing opinion, after J. S. Mill, *On Liberty* (1859), chapters II and III.</sub>
 
-<img src="assets/demo.gif" width="860" alt="Typing five short lines of text turns them into an argument map, which is then presented one idea at a time">
+## Overview
 
-</div>
+A map can be written as plain text or built on the canvas, and converted between the two at any time. The application is a single HTML file. It needs no installation or account, runs without a connection, and stores maps in the reader's own browser.
 
-## Your first map in one minute
+## Notation
 
-Open the app, choose **Templates → Type it as text**, and write one idea per line. Indent a line to say what it belongs to.
+Each line holds one idea. Indentation shows which idea it bears on, and the opening word states how. Figure 1 is written as follows.
 
 ```
-Conclusion: School should start later
-  because: Rested students concentrate better
-    evidence: Add your source here
-  but: Parents start work early
-    reply: Open the building early
+Conclusion: No opinion should be silenced
+  because: The opinion may be true
+    because: To silence it is to assume our own infallibility
+  because: It may contain a portion of the truth
+  because: Even a true belief needs a challenge
+    because: Uncontested, it is held as a dead dogma
+  but: Some words incite harm
+    reply: Restrain the incitement, not the opinion
 ```
 
-That's the whole language: **because**, **evidence**, **but**, **reply**. [A few more words](docs/FORMAT.md) are there when you want them.
+The [format reference](docs/FORMAT.md) lists the remaining terms.
 
-## What you can do with it
+## Examining an argument
 
-### 💥 Knock an idea out
-
-What if one of your reasons is wrong? Click it and see what falls with it. *(••• → What if this is wrong?)*
-
-<img src="assets/what-if.png" width="720" alt="One reason is knocked out, and the conclusion falls with it">
-
-### 🧩 Turn it into a puzzle
-
-Shuffle a map and let students rebuild it. They get gentle feedback, not a grade. *(File → Turn into a puzzle)*
-
-<img src="assets/puzzle.png" width="720" alt="A shuffled map with one correct link and one arrow pointing the wrong way">
-
-### 🔍 Ask better questions
-
-*"An expert said so."* But is it their field? Do other experts agree? Load five classic kinds of argument, each with critical questions to answer.
-
-<img src="assets/walton.png" width="720" alt="An argument from expert opinion with four critical questions attached">
-
-**And more:** start from a reading and highlight it into notes, present one idea at a time, compare two maps, or share a map as a single web page that anyone can open.
-
-## For teachers
-
-| Download | What's inside |
+| | |
 |---|---|
-| [`everyday-education.json`](examples/everyday-education.json) | 20 worked examples, one for each template. Invented for practice, not sourced facts |
-| [`walton-schemes.json`](examples/walton-schemes.json) | Five argument schemes with critical questions. A draft, reworded for students after Walton, Reed & Macagno (2008) |
+| **Check** | Lists structural questions: reasons without support, objections without a reply. |
+| **What if** | Withdraws an idea and shows which conclusions depended on it. |
+| **Compare** | Lays two maps, or two versions of one map, over each other. |
+| **Present** | Introduces the argument one idea at a time, in order of reasoning. |
 
-In the app, choose **Templates → Load a file…** and pick the one you downloaded.
+## Where to begin
 
-A shared puzzle carries its answer inside the page, so use it for practice, not for graded work.
+| | |
+|---|---|
+| **For students** | [The application](https://mustafaakben.github.io/argument-topology/) and [how to write a map](docs/FORMAT.md) |
+| **For teachers** | [Worked examples](examples/everyday-education.json) and [argumentation schemes](examples/walton-schemes.json) (draft) |
+| **For AI agents** | [Skill and map checker](skills/argument-map/SKILL.md) |
+| **For contributors** | [Working guide](AGENTS.md), [tasks](TASKS.md) and [changelog](CHANGELOG.md) |
 
-## 🤖 For AI agents
+## Teaching materials
 
-The [argument-map skill](skills/argument-map/SKILL.md) teaches Claude and other agents to turn a reading or a rough idea into a map you can open here. **The agent drafts and asks. You decide.** It never invents evidence: when support is missing, it says so.
+[Twenty worked examples](examples/everyday-education.json) accompany the built-in templates. They were composed for practice and are not sourced claims. A [draft set of five argumentation schemes](examples/walton-schemes.json), with critical questions adapted from Walton, Reed and Macagno (2008), can be loaded in the same way through **Templates → Load a file**.
 
-For Claude Code, copy the `skills/argument-map` folder into `.claude/skills` in your home folder, then ask:
+Any map can also be issued as a reconstruction exercise. The exercise file contains its own solution and is unsuitable for graded work.
 
-> Map the argument in this article.
+## Use with AI agents
 
-## Your work stays yours
+The repository includes a [skill](skills/argument-map/SKILL.md) that instructs an agent to draft a map from a reading, mark unsupported claims and return questions to the author. Judgement about the argument remains with the reader.
 
-Maps are saved in your own browser, with no accounts and no tracking. To keep a safe copy or move to another computer, use **File → Save file**. The app goes online only for *Tidy*, which can fetch a layout tool and has a built-in one for when you are offline.
+## Worked example
 
-It works in current versions of Chrome, Edge, Firefox and Safari. A computer or tablet is most comfortable; a phone is fine for reading and small changes.
+> If all mankind minus one, were of one opinion, and only one person were of the contrary opinion, mankind would be no more justified in silencing that one person, than he, if he had the power, would be justified in silencing mankind.
+>
+> J. S. Mill, *On Liberty* (1859), chapter II
 
-## Cite it
+Mill's sentence is famous. The argument behind it is harder to see. Figure 1 sets it out as three separate lines of support, one objection and a reply.
 
-> Akben, M. (2026). *Argument Topology* (Version 1.0.0) [Computer software]. https://github.com/mustafaakben/argument-topology
+Suppose a critic rejects the premise that silencing an opinion assumes our own infallibility. **What if** withdraws that premise and follows the consequences.
 
-**Mustafa Akben** is Assistant Professor of Management and Director of AI Integration at Elon University · [ORCID 0000-0001-7382-9184](https://orcid.org/0000-0001-7382-9184)
+<img src="assets/figure-2.png" width="100%" alt="With one premise withdrawn, the reason it supported falls, and the conclusion keeps two of its three supports">
 
-GitHub's **Cite this repository** button gives other formats.
+<sub>**Figure 2.** The same argument with one premise withdrawn.</sub>
 
-## Join in
+One line of support falls. Two remain, and the conclusion still stands. A critic of Mill has more work to do, and the map shows where.
 
-Ideas, classroom stories and fixes are welcome, from people and AI agents alike. Start with [AGENTS.md](AGENTS.md), see what's next in [TASKS.md](TASKS.md), and what changed in [CHANGELOG.md](CHANGELOG.md).
+To examine the map yourself, download [`on-silencing-opinion.txt`](examples/on-silencing-opinion.txt) and choose **File → Open** in the application.
 
-[MIT License](LICENSE) · [Bundled font and icons](THIRD-PARTY.md)
+## Citation
+
+Akben, M. (2026). *Argument Topology* (Version 1.0.0) [Computer software]. https://github.com/mustafaakben/argument-topology
+
+Mustafa Akben, Assistant Professor of Management and Director of AI Integration, Elon University. ORCID [0000-0001-7382-9184](https://orcid.org/0000-0001-7382-9184).
+
+## License
+
+Released under the [MIT License](LICENSE). The bundled font and icons are [separately licensed](THIRD-PARTY.md).

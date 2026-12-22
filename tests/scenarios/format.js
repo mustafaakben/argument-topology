@@ -81,4 +81,11 @@ module.exports =
       shown.title === 'Later school start' && shown.nodes.length === 6 && shown.edges.length === 6,
       shown
     );
+    const front = fs.readFileSync(path.join(root, 'README.md'), 'utf8').split('```')[1].trim(),
+      file = fs.readFileSync(path.join(root, 'examples/on-silencing-opinion.txt'), 'utf8');
+    ok(
+      'the README argument is valid and matches its file',
+      readText(front).nodes.length === 8 && file.trim().endsWith(front) && same(readText(front), readText(file)),
+      front
+    );
   };

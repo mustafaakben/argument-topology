@@ -28,7 +28,7 @@ npm run format   tidies the code
 | Path | What it is |
 |---|---|
 | `src/page.html` | The page itself |
-| `assets/` | Logo, app icon and README pictures |
+| `assets/` | Logo, app icon and README figures |
 | `src/css/`, `src/js/` | Styles and scripts, one topic per file |
 | `src/js/format.js` | The text format. No page code, so tools can reuse it |
 | `skills/argument-map/` | The skill for agents. `check.js` is built from `src/`; edit `src/skill/check.js` |

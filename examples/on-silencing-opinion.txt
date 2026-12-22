@@ -1,0 +1,10 @@
+# On silencing opinion
+
+Conclusion: No opinion should be silenced
+  because: The opinion may be true
+    because: To silence it is to assume our own infallibility
+  because: It may contain a portion of the truth
+  because: Even a true belief needs a challenge
+    because: Uncontested, it is held as a dead dogma
+  but: Some words incite harm
+    reply: Restrain the incitement, not the opinion
