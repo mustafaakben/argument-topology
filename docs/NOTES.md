@@ -2,6 +2,8 @@
 
 Short reasons behind choices, so nobody has to rediscover them. Newest first.
 
+- **Tools in use come to the toolbar.** Connect and What if live in the ••• menu, but their button appears while they are on, so there is always a visible way out.
+- **One arrowhead per color.** Safari cannot let an arrowhead borrow its line's color.
 - **The checker is built from the app's own format code**, so an agent and the app can never disagree about what a map says.
 - **Walton schemes are a file, not a menu.** The book lists around sixty; a long list would bury the few that students need. The questions follow the sets in Walton, Reed & Macagno (2008), as reprinted in Calvo Figueras & Agerri (2024, arXiv:2410.14335), reworded for students.
 - **"(see above)" instead of tags.** It is what a person would write, and it needs no new symbols.

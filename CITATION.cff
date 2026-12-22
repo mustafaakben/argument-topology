@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use this app in teaching or research, please cite it.
 title: Argument Topology
 type: software
-version: 0.21.0
+version: 1.0.0
 abstract: A small, standalone argument-mapping app for thinking, teaching and AI agents.
 authors:
   - family-names: Akben

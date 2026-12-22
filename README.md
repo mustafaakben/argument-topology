@@ -13,6 +13,8 @@ A small, free app for thinking, teaching and discussion. It is one web page: no 
 - **Use it online:** [open the app](https://mustafaakben.github.io/argument-topology/)
 - **Keep your own copy:** download [`index.html`](https://github.com/mustafaakben/argument-topology/raw/main/index.html) (right-click, *Save link as*), then double-click it. It works offline.
 
+It works in current versions of Chrome, Edge, Firefox and Safari. A computer or tablet is most comfortable; a phone is fine for reading and small changes.
+
 ## Write an argument as text
 
 Choose **Templates → Type it as text**. One idea per line; indent a line to say what it belongs to.
@@ -30,7 +32,7 @@ The app draws the map. **File → Copy as text** turns any map back into words. 
 ## What you can do
 
 - **Build** with templates, step-by-step writing, or your own reading
-- **Test** an argument: *Check* looks for gaps, *What if* shows what falls when an idea is wrong
+- **Test** an argument: *Check* looks for gaps, and *What if* (in the ••• menu) shows what falls when an idea is wrong
 - **Teach** by presenting one idea at a time, or by turning a map into a puzzle
 - **Share** a map as a single web page that anyone can open
 
@@ -42,7 +44,7 @@ The [argument-map skill](skills/argument-map/SKILL.md) teaches Claude and other 
 
 ## Your work stays with you
 
-Maps are saved in your own browser. There are no accounts and no tracking. To move a map to another computer, or to keep a safe copy, save it as a file. The app goes online only when you use *Tidy*, which can fetch a layout tool, and falls back to a built-in one offline.
+Maps are saved in your own browser. There are no accounts and no tracking. To move a map to another computer, or to keep a safe copy, save it as a file. The app itself goes online only when you use *Tidy*, which can fetch a layout tool, and falls back to a built-in one offline.
 
 ## Cite
 

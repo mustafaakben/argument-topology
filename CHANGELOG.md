@@ -2,8 +2,14 @@
 
 What changed, newest first. Versions follow [semantic versioning](https://semver.org).
 
-## 0.21.0 (not yet published)
+## 1.0.0
 
+The first public version.
+
+- A simpler first screen: Note, Templates, Check, File and Present. Connect, Tidy, What if and Reading are in the ••• menu.
+- The first-use hint is one short line and no longer covers the map.
+- Works on phones and tablets: the + for adding a reason is always there, and Templates fits a small screen.
+- Arrowheads now show in Safari.
 - One idea can support several others in text: repeat it and add `(see above)`.
 - Every kind of note and link now survives a trip through text and back.
 - Copied text starts with the map's title.

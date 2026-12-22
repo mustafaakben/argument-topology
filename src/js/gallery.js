@@ -85,10 +85,6 @@ function templateCard(tpl) {
   b.append(templateMini(tpl), uiText('b', tpl.title), uiText('small', ex ? 'Example: ' + ex.title : tpl.when));
   b.setAttribute('aria-pressed', String(galPick === tpl.name));
   b.onclick = () => {
-    if (galPick === tpl.name && innerWidth <= 800) {
-      pickTemplate(tpl);
-      return;
-    }
     galPick = tpl.name;
     galEx = 0;
     drawGallery();

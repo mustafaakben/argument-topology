@@ -109,6 +109,28 @@ module.exports =
       )
     );
     ok('templates are there on a phone', await pg.evaluate(() => $('templates').offsetWidth > 0));
+    await pg.setViewport({ width: 390, height: 760 });
+    await pg.evaluate(() => openGallery());
+    await wait(200);
+    await shot('phone-templates');
+    const inside = sel =>
+      pg.evaluate(q => {
+        const d = $('gallery').getBoundingClientRect(),
+          x = document.querySelector(q)?.getBoundingClientRect();
+        return !!x && x.width > 0 && x.left >= d.left && x.right <= d.right && x.top >= d.top && x.bottom <= d.bottom;
+      }, sel);
+    ok(
+      'a phone can close Templates and use one',
+      (await inside('.galHead > button')) && (await inside('.pvActions .primary')) && (await inside('#galleryText'))
+    );
+    await pg.evaluate(() => {
+      galQuiz = [0, 1];
+      galPick = 'Necessary-condition chain';
+      drawGallery();
+    });
+    await shot('phone-quiz');
+    ok('Help me choose ends with a button on a phone', await inside('.pvActions .primary'));
+    await pg.evaluate(() => $('gallery').close());
     ok('simple: no errors', !errs.length, errs);
     await b.close();
   };

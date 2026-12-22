@@ -2,23 +2,21 @@
 
 Put your name on a task before you start it. Keep tasks small.
 
-## Next: identity and agents
+## Next
 
 - [ ] Owner reviews the five Walton samples, then decide: keep as a file, add more, or build in
 
-## Then: ready to publish
-
-- [ ] Simplify the first screen; tuck advanced tools away
-- [ ] Keep the first-use "Try it" card from covering notes
-- [ ] Try it on a tablet and in Edge, Firefox and Safari
 - [ ] Owner approves, then publish, turn on GitHub Pages and test every README link
 
 ## Later
 
+- [ ] Try it on a real iPad, iPhone and Mac
 - [ ] One-page guide for teachers
 
 ## Done
 
+- [x] Simpler first screen and one-line hint
+- [x] Tested in Edge and Firefox, in Safari's engine, and at tablet and phone sizes
 - [x] Logo, browser-tab icon and README screenshot
 - [x] Skill that teaches an agent to turn a reading into a map
 - [x] Checker that tells an agent whether its map is valid

@@ -1597,6 +1597,29 @@ body:has(#guide:not([hidden])) #status {
   #top .logo {
     display: none;
   }
+  /* Templates: title and close button first, then one row of tabs to swipe. */
+  #gallery .galHead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #gallery .galHead > button {
+    order: 1;
+  }
+  #gallery #galMode {
+    order: 2;
+  }
+  #gallery #galTabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  #gallery .galFoot {
+    flex-wrap: wrap;
+  }
+  #gallery .galFoot > span {
+    display: none;
+  }
   /* Fingers already pan, so a phone does not need the hand. */
   #panTool,
   #panTool + .sep,
@@ -2986,11 +3009,20 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
   color: #c3b5ff;
 }
 @media (max-width: 800px) {
+  /* No room for the picture, but the name and the buttons always stay in view. */
   #galMain {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   #galView {
+    padding: 10px 12px;
+  }
+  #galView :is(.pvPic, .pvHead p, .pvActions small) {
     display: none;
+  }
+  #galView .pvHead h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
   }
 }
 /* ===== v015: help me choose ===== */
@@ -11419,10 +11451,6 @@ function templateCard(tpl) {
   b.append(templateMini(tpl), uiText('b', tpl.title), uiText('small', ex ? 'Example: ' + ex.title : tpl.when));
   b.setAttribute('aria-pressed', String(galPick === tpl.name));
   b.onclick = () => {
-    if (galPick === tpl.name && innerWidth <= 800) {
-      pickTemplate(tpl);
-      return;
-    }
     galPick = tpl.name;
     galEx = 0;
     drawGallery();
@@ -11841,11 +11869,7 @@ function drawQuiz(body) {
   if (said.length) box.append(uiText('p', said.join('  ›  '), 'quizPath'));
   if (typeof at === 'string') {
     const [title, , when] = TINFO[at];
-    box.append(
-      uiText('p', 'A good fit'),
-      uiText('h3', title),
-      uiText('p', when + '. See the preview, or go back and change an answer.')
-    );
+    box.append(uiText('p', 'A good fit'), uiText('h3', title), uiText('p', when + '. Use it, or go back and change an answer.'));
   } else {
     box.append(uiText('h3', at.q));
     at.a.forEach(([label, next], i) => {

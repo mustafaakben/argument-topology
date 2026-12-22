@@ -93,11 +93,7 @@ function drawQuiz(body) {
   if (said.length) box.append(uiText('p', said.join('  ›  '), 'quizPath'));
   if (typeof at === 'string') {
     const [title, , when] = TINFO[at];
-    box.append(
-      uiText('p', 'A good fit'),
-      uiText('h3', title),
-      uiText('p', when + '. See the preview, or go back and change an answer.')
-    );
+    box.append(uiText('p', 'A good fit'), uiText('h3', title), uiText('p', when + '. Use it, or go back and change an answer.'));
   } else {
     box.append(uiText('h3', at.q));
     at.a.forEach(([label, next], i) => {

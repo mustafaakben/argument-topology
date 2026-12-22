@@ -355,6 +355,29 @@ body:has(#guide:not([hidden])) #status {
   #top .logo {
     display: none;
   }
+  /* Templates: title and close button first, then one row of tabs to swipe. */
+  #gallery .galHead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #gallery .galHead > button {
+    order: 1;
+  }
+  #gallery #galMode {
+    order: 2;
+  }
+  #gallery #galTabs {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  #gallery .galFoot {
+    flex-wrap: wrap;
+  }
+  #gallery .galFoot > span {
+    display: none;
+  }
   /* Fingers already pan, so a phone does not need the hand. */
   #panTool,
   #panTool + .sep,

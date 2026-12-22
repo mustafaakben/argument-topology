@@ -1352,11 +1352,20 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
   color: #c3b5ff;
 }
 @media (max-width: 800px) {
+  /* No room for the picture, but the name and the buttons always stay in view. */
   #galMain {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
   #galView {
+    padding: 10px 12px;
+  }
+  #galView :is(.pvPic, .pvHead p, .pvActions small) {
     display: none;
+  }
+  #galView .pvHead h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
   }
 }
 /* ===== v015: help me choose ===== */
