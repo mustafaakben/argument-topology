@@ -1,0 +1,404 @@
+{
+ "format": "argument-templates-v1",
+ "title": "Walton schemes (draft samples)",
+ "about": "Five common kinds of argument, each with critical questions to answer. Reworded for students from the schemes in Walton, D., Reed, C., & Macagno, F. (2008). Argumentation Schemes. Cambridge University Press.",
+ "templates": [
+  {
+   "id": "walton-expert-opinion",
+   "name": "Expert opinion",
+   "when": "Use this when someone who knows the subject supports your point.",
+   "words": true,
+   "nodes": [
+    {
+     "slot": "t1",
+     "type": "Conclusion",
+     "x": 2,
+     "y": 1.5,
+     "text": "[Claim] is probably true"
+    },
+    {
+     "slot": "t2",
+     "type": "Premise",
+     "x": 1,
+     "y": 0,
+     "text": "[Name] is an expert in [field]"
+    },
+    {
+     "slot": "t3",
+     "type": "Question",
+     "x": 0,
+     "y": 0,
+     "text": "Is [name] a real expert in this field?"
+    },
+    {
+     "slot": "t4",
+     "type": "Premise",
+     "x": 1,
+     "y": 1,
+     "text": "[Name] says that [claim]"
+    },
+    {
+     "slot": "t5",
+     "type": "Question",
+     "x": 0,
+     "y": 1,
+     "text": "Did they really say this, and is it quoted fairly?"
+    },
+    {
+     "slot": "t6",
+     "type": "Question",
+     "x": 1,
+     "y": 2,
+     "text": "Do other experts agree?"
+    },
+    {
+     "slot": "t7",
+     "type": "Question",
+     "x": 1,
+     "y": 3,
+     "text": "Does it fit the known evidence?"
+    }
+   ],
+   "edges": [
+    {
+     "from": "t2",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t3",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t4",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t5",
+     "to": "t4",
+     "type": "Relates to"
+    },
+    {
+     "from": "t6",
+     "to": "t1",
+     "type": "Relates to"
+    },
+    {
+     "from": "t7",
+     "to": "t1",
+     "type": "Relates to"
+    }
+   ]
+  },
+  {
+   "id": "walton-analogy",
+   "name": "Analogy",
+   "when": "Use this when a similar case can teach us something about this one.",
+   "words": true,
+   "nodes": [
+    {
+     "slot": "t1",
+     "type": "Conclusion",
+     "x": 2,
+     "y": 1.5,
+     "text": "[Claim] is also true of [this case]"
+    },
+    {
+     "slot": "t2",
+     "type": "Premise",
+     "x": 1,
+     "y": 0,
+     "text": "[This case] is like [the other case]"
+    },
+    {
+     "slot": "t3",
+     "type": "Question",
+     "x": 0,
+     "y": 0,
+     "text": "Are they alike in the way that matters here?"
+    },
+    {
+     "slot": "t4",
+     "type": "Premise",
+     "x": 1,
+     "y": 1,
+     "text": "[Claim] is true of [the other case]"
+    },
+    {
+     "slot": "t5",
+     "type": "Question",
+     "x": 0,
+     "y": 1,
+     "text": "Is it really true there?"
+    },
+    {
+     "slot": "t6",
+     "type": "Question",
+     "x": 1,
+     "y": 2,
+     "text": "Which differences weaken the comparison?"
+    },
+    {
+     "slot": "t7",
+     "type": "Question",
+     "x": 1,
+     "y": 3,
+     "text": "Is there a similar case where it is not true?"
+    }
+   ],
+   "edges": [
+    {
+     "from": "t2",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t3",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t4",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t5",
+     "to": "t4",
+     "type": "Relates to"
+    },
+    {
+     "from": "t6",
+     "to": "t1",
+     "type": "Relates to"
+    },
+    {
+     "from": "t7",
+     "to": "t1",
+     "type": "Relates to"
+    }
+   ]
+  },
+  {
+   "id": "walton-cause-to-effect",
+   "name": "Cause to effect",
+   "when": "Use this when you predict what something will lead to.",
+   "words": true,
+   "nodes": [
+    {
+     "slot": "t1",
+     "type": "Conclusion",
+     "x": 2,
+     "y": 1.5,
+     "text": "[Effect] will probably happen"
+    },
+    {
+     "slot": "t2",
+     "type": "Premise",
+     "x": 1,
+     "y": 0.5,
+     "text": "When [cause] happens, [effect] usually follows"
+    },
+    {
+     "slot": "t3",
+     "type": "Question",
+     "x": 0,
+     "y": 0,
+     "text": "How strong is this pattern?"
+    },
+    {
+     "slot": "t4",
+     "type": "Question",
+     "x": 0,
+     "y": 1,
+     "text": "What evidence shows it?"
+    },
+    {
+     "slot": "t5",
+     "type": "Premise",
+     "x": 1,
+     "y": 2,
+     "text": "[Cause] is happening, or will happen"
+    },
+    {
+     "slot": "t6",
+     "type": "Question",
+     "x": 1,
+     "y": 3,
+     "text": "Could something else stop or change the effect?"
+    }
+   ],
+   "edges": [
+    {
+     "from": "t2",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t3",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t4",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t5",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t6",
+     "to": "t1",
+     "type": "Relates to"
+    }
+   ]
+  },
+  {
+   "id": "walton-consequences",
+   "name": "Consequences",
+   "when": "Use this when you judge an action by its results.",
+   "words": true,
+   "nodes": [
+    {
+     "slot": "t1",
+     "type": "Conclusion",
+     "x": 2,
+     "y": 1.5,
+     "text": "We should (or should not) do [action]"
+    },
+    {
+     "slot": "t2",
+     "type": "Premise",
+     "x": 1,
+     "y": 0.5,
+     "text": "If we do [action], [result] will follow"
+    },
+    {
+     "slot": "t3",
+     "type": "Question",
+     "x": 0,
+     "y": 0,
+     "text": "How likely is this result?"
+    },
+    {
+     "slot": "t4",
+     "type": "Question",
+     "x": 0,
+     "y": 1,
+     "text": "What evidence shows it?"
+    },
+    {
+     "slot": "t5",
+     "type": "Premise",
+     "x": 1,
+     "y": 2,
+     "text": "[Result] would be good (or bad)"
+    },
+    {
+     "slot": "t6",
+     "type": "Question",
+     "x": 1,
+     "y": 3,
+     "text": "What other results should we consider?"
+    }
+   ],
+   "edges": [
+    {
+     "from": "t2",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t3",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t4",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t5",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t6",
+     "to": "t1",
+     "type": "Relates to"
+    }
+   ]
+  },
+  {
+   "id": "walton-popular-opinion",
+   "name": "Popular opinion",
+   "when": "Use this when many people already accept your point.",
+   "words": true,
+   "nodes": [
+    {
+     "slot": "t1",
+     "type": "Conclusion",
+     "x": 2,
+     "y": 1,
+     "text": "[Claim] is probably true"
+    },
+    {
+     "slot": "t2",
+     "type": "Premise",
+     "x": 1,
+     "y": 0,
+     "text": "Most people accept that [claim]"
+    },
+    {
+     "slot": "t3",
+     "type": "Question",
+     "x": 0,
+     "y": 0,
+     "text": "What shows that most people accept it?"
+    },
+    {
+     "slot": "t4",
+     "type": "Premise",
+     "x": 1,
+     "y": 1,
+     "text": "When most people accept something, that is some reason to believe it"
+    },
+    {
+     "slot": "t5",
+     "type": "Question",
+     "x": 1,
+     "y": 2,
+     "text": "Is there a good reason to doubt it anyway?"
+    }
+   ],
+   "edges": [
+    {
+     "from": "t2",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t3",
+     "to": "t2",
+     "type": "Relates to"
+    },
+    {
+     "from": "t4",
+     "to": "t1",
+     "type": "Joint support"
+    },
+    {
+     "from": "t5",
+     "to": "t1",
+     "type": "Relates to"
+    }
+   ]
+  }
+ ]
+}

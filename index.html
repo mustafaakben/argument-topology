@@ -12326,6 +12326,8 @@ function addTemplates(list) {
   mine = [...mine.filter(m => !add.some(a => a.id === m.id)), ...add];
   galGroup = 'mine';
   galPick = 'mine:' + add[0].id;
+  // Show the words straight away when the templates come with some.
+  if (add.some(t => t.words)) galMode = 'example';
   storeMine();
   notifyChange(add.length + (add.length === 1 ? ' template added' : ' templates added'), []);
 }

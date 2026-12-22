@@ -6,8 +6,7 @@ Put your name on a task before you start it. Keep tasks small.
 
 - [ ] Logo, browser-tab icon and app look
 - [ ] Screenshot for the README
-- [ ] Skill that teaches an agent to turn a reading into a map
-- [ ] Checker that tells an agent whether its map is valid
+- [ ] Owner reviews the five Walton samples, then decide: keep as a file, add more, or build in
 
 ## Then: ready to publish
 
@@ -21,6 +20,8 @@ Put your name on a task before you start it. Keep tasks small.
 
 ## Done
 
+- [x] Skill that teaches an agent to turn a reading into a map
+- [x] Checker that tells an agent whether its map is valid
 - [x] Split the app into small parts with one build step
 - [x] Tests that anyone can run
 - [x] Complete text format

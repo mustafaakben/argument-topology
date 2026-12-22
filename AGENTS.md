@@ -16,7 +16,7 @@ For people and AI agents. Read this first, then [TASKS.md](TASKS.md).
 
 ```
 npm install      once, for the test tools (needs Node and Chrome)
-npm run build    joins src/ into index.html
+npm run build    joins src/ into index.html and the skill's checker
 npm test         works through the app in Chrome
 npm run format   tidies the code
 ```
@@ -30,6 +30,7 @@ npm run format   tidies the code
 | `src/page.html` | The page itself |
 | `src/css/`, `src/js/` | Styles and scripts, one topic per file |
 | `src/js/format.js` | The text format. No page code, so tools can reuse it |
+| `skills/argument-map/` | The skill for agents. `check.js` is built from `src/`; edit `src/skill/check.js` |
 | `build.js` | The order the parts are joined in |
 | `tests/scenarios/` | One file per feature |
 | `docs/FORMAT.md` | How to write a map as text |
@@ -37,7 +38,7 @@ npm run format   tidies the code
 
 ## Rules
 
-- Edit `src/`, never `index.html`. Build, then commit both together.
+- Edit `src/`, never `index.html` or `skills/argument-map/check.js`. Build, then commit them together.
 - The scripts share one scope, so names must be unique across `src/js/`.
 - No libraries inside the app. Ask before adding any dependency.
 - Never rename the browser storage names in `src/js/core.js`; people's maps live there.

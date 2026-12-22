@@ -30,7 +30,11 @@ The app draws the map. **File → Copy as text** turns any map back into words. 
 - **Teach** by presenting one idea at a time, or by turning a map into a puzzle
 - **Share** a map as a single web page that anyone can open
 
-Ready-made examples: download [`everyday-education.json`](examples/everyday-education.json), then **Templates → Load a file…**. They were written to practise with and are not sourced facts.
+Ready-made examples: download [`everyday-education.json`](examples/everyday-education.json), then **Templates → Load a file…**. They were written to practise with and are not sourced facts. [`walton-schemes.json`](examples/walton-schemes.json) loads the same way: five common kinds of argument with critical questions to answer (a draft, after Walton, Reed & Macagno, 2008).
+
+## Use it with an AI agent
+
+The [argument-map skill](skills/argument-map/SKILL.md) teaches Claude and other agents to turn a reading or a rough idea into a map you can open here. It drafts and asks questions; you decide. For Claude Code, copy the `skills/argument-map` folder into `.claude/skills` in your home folder, then ask: *"Map the argument in this article."*
 
 ## Your work stays with you
 
