@@ -106,15 +106,21 @@ async function takeFile(file) {
       openGallery();
       return;
     }
-    d = parseMap(raw);
+    d = /\.(txt|md)$/i.test(file.name) ? parseText(raw) : parseMap(raw);
+    if (!d.nodes.length) throw Error('No notes.');
+    d = valid(d);
   } catch {
     await ask({
       title: 'This file could not be opened',
-      message: 'Choose a map file or a shared page saved from this app.',
+      message: 'Choose a map file, a shared page saved from this app, or a text file with one idea per line.',
       ok: 'OK'
     });
     return;
   }
+  offerMap(d);
+}
+// Never replaces work without asking.
+async function offerMap(d) {
   if (!nodes.length) {
     loadMap(d);
     return;

@@ -3311,7 +3311,7 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
 <div id="guide" class="popupBox" role="region" aria-label="Quick guide" hidden></div>
 <div id="dropHint" hidden>Drop to open this map</div>
 <div id="announce" class="srOnly" aria-live="polite"></div>
-<input id="openInput" type="file" accept=".json,.html,application/json,text/html" hidden><input id="examplesInput" type="file" accept=".json,application/json" hidden><input id="compareInput" type="file" accept=".json,.html,application/json,text/html" hidden>
+<input id="openInput" type="file" accept=".json,.html,.txt,.md,application/json,text/html,text/plain,text/markdown" hidden><input id="examplesInput" type="file" accept=".json,application/json" hidden><input id="compareInput" type="file" accept=".json,.html,application/json,text/html" hidden>
 <dialog id="askDialog"><form method="dialog"><h2 id="askTitle"></h2><p id="askText"></p><input id="askInput" maxlength="90" autocomplete="off"><div class="actions"><button type="button" id="askCancel">Cancel</button><button id="askAlt" value="alt"></button><button id="askOk" value="ok" class="primary"></button></div></form></dialog>
 <dialog id="textDialog"><h2>Type it as text</h2><p>One idea per line. Indent a line to say it belongs to the line above. Start it with <b>because</b>, <b>evidence</b>, <b>but</b> or <b>reply</b>.</p>
 <div class="textSplit"><textarea id="textInput" spellcheck="true" aria-label="Argument as text"></textarea><div id="textPreview" role="img" aria-label="Preview of the map"></div></div><div id="textMsg" class="label" role="status"></div>
@@ -9409,15 +9409,21 @@ async function takeFile(file) {
       openGallery();
       return;
     }
-    d = parseMap(raw);
+    d = /\.(txt|md)$/i.test(file.name) ? parseText(raw) : parseMap(raw);
+    if (!d.nodes.length) throw Error('No notes.');
+    d = valid(d);
   } catch {
     await ask({
       title: 'This file could not be opened',
-      message: 'Choose a map file or a shared page saved from this app.',
+      message: 'Choose a map file, a shared page saved from this app, or a text file with one idea per line.',
       ok: 'OK'
     });
     return;
   }
+  offerMap(d);
+}
+// Never replaces work without asking.
+async function offerMap(d) {
   if (!nodes.length) {
     loadMap(d);
     return;
@@ -9927,6 +9933,24 @@ const WORDS = {
 const NOTE_WORDS = Object.fromEntries(Object.values(WORDS).map(([type]) => [type.toLowerCase(), type]));
 const AGAIN = / \(see above\)$/i;
 
+// Splits one line into its word, its note type and its text.
+function readLine(raw) {
+  let line = raw.trim().replace(/^([-*•–]|\d+[.)])\s+/, ''),
+    kind = null,
+    named = null,
+    written = '';
+  const m = line.match(/^([a-z]+(?: [a-z]+)?)\s*(?:\(([a-z]+)\)\s*)?:\s*(.*)$/i) || line.match(/^(because)()\s+(.*)$/i);
+  // Only known words count, so ordinary sentences with a colon stay intact.
+  if (m && Object.hasOwn(WORDS, m[1].toLowerCase()) && (!m[2] || Object.hasOwn(NOTE_WORDS, m[2].toLowerCase()))) {
+    kind = WORDS[m[1].toLowerCase()];
+    named = m[2] ? NOTE_WORDS[m[2].toLowerCase()] : null;
+    written = m[1];
+    line = m[3].trim();
+  }
+  // A capitalised word means the text is already as its writer wants it.
+  if (line && !/^[A-Z]/.test(written)) line = line[0].toUpperCase() + line.slice(1);
+  return { depth: raw.match(/^ */)[0].length, kind, named, line };
+}
 function readText(text) {
   const nodes = [],
     edges = [],
@@ -9935,25 +9959,7 @@ function readText(text) {
   let title = '';
   const first = lines.findIndex(l => l.trim());
   if (/^# \S/.test(lines[first])) title = lines.splice(first, 1)[0].slice(2).trim();
-  const read = lines
-    .filter(l => l.trim())
-    .map(raw => {
-      let line = raw.trim().replace(/^([-*•–]|\d+[.)])\s+/, ''),
-        kind = null,
-        named = null,
-        written = '';
-      const m = line.match(/^([a-z]+(?: [a-z]+)?)\s*(?:\(([a-z]+)\)\s*)?:\s*(.*)$/i) || line.match(/^(because)()\s+(.*)$/i);
-      // Only known words count, so ordinary sentences with a colon stay intact.
-      if (m && Object.hasOwn(WORDS, m[1].toLowerCase()) && (!m[2] || Object.hasOwn(NOTE_WORDS, m[2].toLowerCase()))) {
-        kind = WORDS[m[1].toLowerCase()];
-        named = m[2] ? NOTE_WORDS[m[2].toLowerCase()] : null;
-        written = m[1];
-        line = m[3].trim();
-      }
-      // A capitalised word means the text is already as its writer wants it.
-      if (line && !/^[A-Z]/.test(written)) line = line[0].toUpperCase() + line.slice(1);
-      return { depth: raw.match(/^ */)[0].length, kind, named, line };
-    });
+  const read = lines.filter(l => l.trim()).map(readLine);
   const known = new Set(read.map(r => r.line.toLowerCase())),
     byText = new Map(),
     waiting = [];
@@ -12631,8 +12637,30 @@ try {
 } catch {
   firstVisit = raw === null;
 }
-if (firstVisit) addStarter(true);
+// A link can carry a map as text: index.html#map=Conclusion%3A%20… The part after # is never sent to a server.
+function mapFromLink() {
+  if (!location.hash.startsWith('#map=')) return null;
+  let d = null;
+  try {
+    d = valid(parseText(decodeURIComponent(location.hash.slice(5))));
+  } catch {}
+  history.replaceState(null, '', location.pathname + location.search);
+  if (d?.nodes.length) return d;
+  ask({
+    title: 'This link has no map in it',
+    message: 'It may have been cut short. Ask for the map as a text file instead.',
+    ok: 'OK'
+  });
+  return null;
+}
+const linkMap = mapFromLink();
+if (firstVisit && !linkMap) addStarter(true);
 else render();
+if (linkMap) offerMap(linkMap);
+window.addEventListener('hashchange', () => {
+  const d = mapFromLink();
+  if (d) offerMap(d);
+});
 if (EMBED && !localStorageHas(MAP_KEY)) {
   document.title = $('name').value;
   prefs.guideDone = true;

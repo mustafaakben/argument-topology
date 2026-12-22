@@ -40,6 +40,24 @@ const WORDS = {
 const NOTE_WORDS = Object.fromEntries(Object.values(WORDS).map(([type]) => [type.toLowerCase(), type]));
 const AGAIN = / \(see above\)$/i;
 
+// Splits one line into its word, its note type and its text.
+function readLine(raw) {
+  let line = raw.trim().replace(/^([-*•–]|\d+[.)])\s+/, ''),
+    kind = null,
+    named = null,
+    written = '';
+  const m = line.match(/^([a-z]+(?: [a-z]+)?)\s*(?:\(([a-z]+)\)\s*)?:\s*(.*)$/i) || line.match(/^(because)()\s+(.*)$/i);
+  // Only known words count, so ordinary sentences with a colon stay intact.
+  if (m && Object.hasOwn(WORDS, m[1].toLowerCase()) && (!m[2] || Object.hasOwn(NOTE_WORDS, m[2].toLowerCase()))) {
+    kind = WORDS[m[1].toLowerCase()];
+    named = m[2] ? NOTE_WORDS[m[2].toLowerCase()] : null;
+    written = m[1];
+    line = m[3].trim();
+  }
+  // A capitalised word means the text is already as its writer wants it.
+  if (line && !/^[A-Z]/.test(written)) line = line[0].toUpperCase() + line.slice(1);
+  return { depth: raw.match(/^ */)[0].length, kind, named, line };
+}
 function readText(text) {
   const nodes = [],
     edges = [],
@@ -48,25 +66,7 @@ function readText(text) {
   let title = '';
   const first = lines.findIndex(l => l.trim());
   if (/^# \S/.test(lines[first])) title = lines.splice(first, 1)[0].slice(2).trim();
-  const read = lines
-    .filter(l => l.trim())
-    .map(raw => {
-      let line = raw.trim().replace(/^([-*•–]|\d+[.)])\s+/, ''),
-        kind = null,
-        named = null,
-        written = '';
-      const m = line.match(/^([a-z]+(?: [a-z]+)?)\s*(?:\(([a-z]+)\)\s*)?:\s*(.*)$/i) || line.match(/^(because)()\s+(.*)$/i);
-      // Only known words count, so ordinary sentences with a colon stay intact.
-      if (m && Object.hasOwn(WORDS, m[1].toLowerCase()) && (!m[2] || Object.hasOwn(NOTE_WORDS, m[2].toLowerCase()))) {
-        kind = WORDS[m[1].toLowerCase()];
-        named = m[2] ? NOTE_WORDS[m[2].toLowerCase()] : null;
-        written = m[1];
-        line = m[3].trim();
-      }
-      // A capitalised word means the text is already as its writer wants it.
-      if (line && !/^[A-Z]/.test(written)) line = line[0].toUpperCase() + line.slice(1);
-      return { depth: raw.match(/^ */)[0].length, kind, named, line };
-    });
+  const read = lines.filter(l => l.trim()).map(readLine);
   const known = new Set(read.map(r => r.line.toLowerCase())),
     byText = new Map(),
     waiting = [];

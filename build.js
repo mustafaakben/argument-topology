@@ -56,14 +56,24 @@ const page = read('page.html')
   .replace('{{styles}}\n', () => styles)
   .replace('{{scripts}}\n', () => scripts);
 
-const out = path.join(__dirname, 'index.html');
-if (process.argv.includes('--check')) {
-  if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== page) {
-    console.error('index.html is out of date. Run: node build.js');
-    process.exit(1);
+// The skill's checker carries a copy of the format rules, so its folder works on its own.
+const checker =
+  '// Built by build.js from src/js/format.js and src/skill/check.js. Edit those instead.\n' +
+  read('js/format.js') +
+  '\n' +
+  read('skill/check.js');
+const outputs = { 'index.html': page, 'skills/argument-map/check.js': checker };
+
+for (const [name, text] of Object.entries(outputs)) {
+  const out = path.join(__dirname, name);
+  if (process.argv.includes('--check')) {
+    if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) {
+      console.error(name + ' is out of date. Run: node build.js');
+      process.exit(1);
+    }
+    console.log(name + ' is up to date.');
+  } else {
+    fs.writeFileSync(out, text);
+    console.log(`${name} written (${Math.round(Buffer.byteLength(text) / 1024)} KB).`);
   }
-  console.log('index.html is up to date.');
-} else {
-  fs.writeFileSync(out, page);
-  console.log(`index.html written (${Math.round(Buffer.byteLength(page) / 1024)} KB).`);
 }
