@@ -6,7 +6,10 @@ const APP = 'https://mustafaakben.github.io/argument-topology/';
 function checkText(text) {
   const fix = [],
     consider = [],
-    lines = text.replace(/\t/g, '    ').split(/\r?\n/),
+    lines = text
+      .replace(/\t/g, '    ')
+      .split(/\r?\n/)
+      .map(l => (FENCE.test(l) ? '' : l)),
     first = lines.findIndex(l => l.trim()),
     levels = [],
     seen = new Map();
@@ -67,7 +70,7 @@ if (typeof require !== 'undefined' && require.main === module) {
       '\n' +
         (link.length < 8000
           ? 'Open it:\n' + link
-          : 'Too long for a link. In the app, use File > Open… and choose this text file.')
+          : 'Too long for a link. In the app, use File > Open file and choose this text file.')
     );
   }
   process.exit(fix.length ? 1 : 0);

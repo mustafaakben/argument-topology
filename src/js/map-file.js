@@ -124,47 +124,25 @@ $('file').onclick = e => {
     y = b.bottom + 4,
     root = () =>
       showMenu(x, y, [
-        ['Open…', openFile, 'Ctrl+O'],
+        ['Open file…', openFile, 'Ctrl+O'],
+        ['Import text…', () => openText(), 'I'],
         ['Save file', saveFile, 'Ctrl+S'],
         null,
         ['Share as a web page…', openShare],
-        ['Save as my template…', () => openMine()],
-        ['Turn into a puzzle…', () => askPuzzle()],
-        ['Print or save as PDF…', printMap],
-        ['Compare with another map…', pickCompare],
-        ['Copy as text', copyOutline],
         [
-          'Save as image ›',
+          'Export ›',
           () =>
             showMenu(x, y, [
               ['‹ Back', root],
               null,
-              ['PNG · for slides', () => exportImage('png')],
-              ['SVG · stays sharp at any size', () => exportImage('svg')]
+              ['Picture for slides (PNG)', () => exportImage('png')],
+              ['Picture that stays sharp (SVG)', () => exportImage('svg')],
+              ['Print or save as PDF…', printMap],
+              ['Copy as text', copyOutline]
             ])
         ],
         null,
-        [
-          'AI assistant ›',
-          () =>
-            showMenu(x, y, [
-              ['‹ Back', root],
-              null,
-              ['Send this map…', () => openExchange()],
-              ['Paste a reply…', () => openExchange(true)]
-            ])
-        ],
-        [
-          'Versions ›',
-          () =>
-            showMenu(x, y, [
-              ['‹ Back', root],
-              null,
-              ['Save a version…', () => openHistory(true), 'Ctrl+Shift+S'],
-              ['Version history…', () => openHistory()]
-            ])
-        ],
-        null,
+        ['Version history…', () => openHistory()],
         ...(EMBED ? [['Restore the shared original…', restoreShared]] : []),
         ['Clear canvas…', clearCanvas]
       ]);
@@ -173,25 +151,42 @@ $('file').onclick = e => {
 $('more').onclick = e => {
   const b = e.currentTarget.getBoundingClientRect(),
     x = b.right - 245,
-    y = b.bottom + 4;
-  showMenu(x, y, [
-    ['Connect notes', () => beginConnect(selected), 'C'],
-    ['Tidy the map ›', openTidy],
-    ['What if this is wrong?', () => startWhatIf(), 'X'],
-    ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
-    null,
-    ['Find notes…', openFind, 'Ctrl+F'],
-    ...(filterState.q || filterState.type ? [['Clear active filter', clearFilter]] : []),
-    ['All commands…', palette, 'Ctrl+K'],
-    null,
-    ...(argumentNames().length ? [['Arguments on this canvas ›', () => argumentsMenu(x, y)]] : []),
-    ['Legend', toggleLegend, prefs.legend ? '✓' : ''],
-    ['Minimap', toggleMinimap, miniVisible ? '✓' : 'M'],
-    ['Display settings ›', () => optionsMenu(x, y)],
-    null,
-    ['Quick guide', () => showGuide(true)],
-    ['Keyboard shortcuts', help, '?']
-  ]);
+    y = b.bottom + 4,
+    back = ['‹ Back', () => root()],
+    root = () =>
+      showMenu(x, y, [
+        ['Connect notes', () => beginConnect(selected), 'C'],
+        ['Tidy the map ›', openTidy],
+        ['What if this is wrong?', () => startWhatIf(), 'X'],
+        ['Turn into a puzzle…', () => askPuzzle()],
+        ['Compare with another map…', pickCompare],
+        ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
+        [
+          'AI assistant ›',
+          () =>
+            showMenu(x, y, [back, null, ['Send this map…', () => openExchange()], ['Paste a reply…', () => openExchange(true)]])
+        ],
+        null,
+        ['Find notes…', openFind, 'Ctrl+F'],
+        ...(filterState.q || filterState.type ? [['Clear active filter', clearFilter]] : []),
+        ['All commands…', palette, 'Ctrl+K'],
+        ...(argumentNames().length ? [['Arguments on this canvas ›', () => argumentsMenu(x, y)]] : []),
+        null,
+        [
+          'View ›',
+          () =>
+            showMenu(x, y, [
+              back,
+              null,
+              ['Legend', toggleLegend, prefs.legend ? '✓' : ''],
+              ['Minimap', toggleMinimap, miniVisible ? '✓' : 'M'],
+              ['Display settings ›', () => optionsMenu(x, y)]
+            ])
+        ],
+        ['Quick guide', () => showGuide(true)],
+        ['Keyboard shortcuts', help, '?']
+      ]);
+  root();
 };
 $('present').onclick = () => startPresent();
 $('add').onclick = e => {
@@ -372,6 +367,10 @@ window.addEventListener('keydown', e => {
   } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
     if (k === 'n') $('add').click();
     if (k === 'c') $('connect').click();
+    if (k === 'i') {
+      e.preventDefault();
+      openText();
+    }
     if (k === 'k') $('check').click();
     if (k === 'x') startWhatIf();
     if (k === 'r') toggleReading();
@@ -400,19 +399,27 @@ window.addEventListener('blur', () => {
   space = false;
   canvas.classList.remove('pan');
 });
+// Paste on the canvas: copied notes, a whole map, or an argument written as text.
 document.addEventListener('paste', e => {
   if (locked() || e.target.matches('input,textarea,select') || document.querySelector('dialog[open]')) return;
+  const text = e.clipboardData.getData('text/plain');
+  let d = null;
   try {
-    const d = JSON.parse(e.clipboardData.getData('text/plain'));
-    if (d.format !== 'argument-canvas-subgraph-v1') throw Error();
-    const validated = valid(d);
+    d = valid(JSON.parse(text));
+  } catch {}
+  if (d) {
     e.preventDefault();
-    pasteSubgraph(center(), validated);
-  } catch {
-    if (clipboard) {
-      e.preventDefault();
-      pasteSubgraph();
-    }
+    JSON.parse(text).format === 'argument-canvas-subgraph-v1' ? pasteSubgraph(center(), d) : offerMap(d);
+  } else if (isOutline(text)) {
+    e.preventDefault();
+    offerMap(valid(parseText(text)));
+  } else if (clipboard) {
+    e.preventDefault();
+    pasteSubgraph();
+  } else if (text.trim().includes('\n')) {
+    // Ordinary writing: show how it would be read before anything changes.
+    e.preventDefault();
+    openText(text);
   }
 });
 function uiText(tag, text, cls) {

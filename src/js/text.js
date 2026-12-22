@@ -93,13 +93,16 @@ function previewText() {
   const d = parseText($('textInput').value),
     ok = d.nodes.length > 0;
   $('textPreview').replaceChildren(...(ok ? [graphMini(d.items, d.edges)] : []));
-  $('textMsg').textContent = ok ? d.nodes.length + (d.nodes.length === 1 ? ' note' : ' notes') : 'Start with your conclusion.';
+  $('textMsg').textContent = ok
+    ? d.nodes.length + (d.nodes.length === 1 ? ' note' : ' notes')
+    : 'Paste or type your argument. The gray lines show an example.';
   $('textMake').disabled = $('textBeside').disabled = !ok;
 }
 function openText(text) {
   finishEdit();
   if ($('gallery').open) $('gallery').close();
-  $('textInput').value = typeof text === 'string' ? text : SAMPLE;
+  $('textInput').value = typeof text === 'string' ? text : '';
+  $('textInput').placeholder = SAMPLE;
   $('textBeside').hidden = !nodes.length;
   $('textMake').textContent = nodes.length ? 'Replace my map' : 'Make the map';
   previewText();
@@ -139,6 +142,10 @@ $('textBeside').onclick = () => {
   appendArgument(d);
 };
 $('galleryText').onclick = () => openText();
+$('gallerySave').onclick = () => {
+  $('gallery').close();
+  openMine();
+};
 $('startText').onclick = () => openText();
 $('startStructure').onclick = () => openGallery();
 $('startClaim').onclick = () => {

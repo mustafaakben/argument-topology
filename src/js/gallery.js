@@ -154,6 +154,7 @@ function openGallery(keep = false, scope = null) {
   galQuiz = null;
   reshapeScope = scope;
   wantKeep = keep === true;
+  $('gallerySave').hidden = nodes.length < 2;
   drawGallery();
   if (!$('gallery').open) $('gallery').showModal();
 }

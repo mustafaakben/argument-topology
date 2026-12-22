@@ -59,11 +59,21 @@ function readLine(raw) {
   if (line && !/^[A-Z]/.test(written)) line = line[0].toUpperCase() + line.slice(1);
   return { depth: raw.match(/^ */)[0].length, kind, named, line };
 }
+// Agents often wrap a map in ``` lines; those are not ideas.
+const FENCE = /^\s*```/;
+// Does this look like an argument written as text, rather than ordinary writing?
+function isOutline(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim() && !FENCE.test(l));
+  return lines.length > 1 && lines.some(l => /:/.test(l) && readLine(l).kind);
+}
 function readText(text) {
   const nodes = [],
     edges = [],
     stack = [],
-    lines = text.replace(/\t/g, '    ').split(/\r?\n/);
+    lines = text
+      .replace(/\t/g, '    ')
+      .split(/\r?\n/)
+      .filter(l => !FENCE.test(l));
   let title = '';
   const first = lines.findIndex(l => l.trim());
   if (/^# \S/.test(lines[first])) title = lines.splice(first, 1)[0].slice(2).trim();
@@ -148,7 +158,10 @@ const APP = 'https://mustafaakben.github.io/argument-topology/';
 function checkText(text) {
   const fix = [],
     consider = [],
-    lines = text.replace(/\t/g, '    ').split(/\r?\n/),
+    lines = text
+      .replace(/\t/g, '    ')
+      .split(/\r?\n/)
+      .map(l => (FENCE.test(l) ? '' : l)),
     first = lines.findIndex(l => l.trim()),
     levels = [],
     seen = new Map();
@@ -209,7 +222,7 @@ if (typeof require !== 'undefined' && require.main === module) {
       '\n' +
         (link.length < 8000
           ? 'Open it:\n' + link
-          : 'Too long for a link. In the app, use File > Open… and choose this text file.')
+          : 'Too long for a link. In the app, use File > Open file and choose this text file.')
     );
   }
   process.exit(fix.length ? 1 : 0);

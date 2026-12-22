@@ -75,7 +75,7 @@ Suppose a critic rejects the premise that silencing an opinion assumes our own i
 
 One line of support falls. Two remain, and the conclusion still stands. A critic of Mill has more work to do, and the map shows where.
 
-To examine the map yourself, download [`on-silencing-opinion.txt`](examples/on-silencing-opinion.txt) and choose **File → Open** in the application.
+To examine the map yourself, download [`on-silencing-opinion.txt`](examples/on-silencing-opinion.txt) and choose **File → Open file** in the application. Text can also be pasted directly onto the canvas.
 
 ## Citation
 

@@ -3321,10 +3321,10 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
 <button id="present" class="topaction primary" title="Present step by step (P)"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.500Z"/></svg><span>Present</span></button>
 </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="arrows"></defs></svg>
-<main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M32 6C48 6 59 17 58 33C57 49 46 58 31 58C16 58 6 47 6 32C6 17 17 6 32 6Z"/><path d="M35 18C44 18 48 25 47 34C46 43 39 47 31 47C23 47 18 41 19 33C20 24 27 18 35 18Z"/></g><circle cx="34" cy="32" r="6.5" fill="currentColor"/></svg><strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Type it as text</button><button id="startReading">Start from a reading</button></div></div></main>
+<main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M32 6C48 6 59 17 58 33C57 49 46 58 31 58C16 58 6 47 6 32C6 17 17 6 32 6Z"/><path d="M35 18C44 18 48 25 47 34C46 43 39 47 31 47C23 47 18 41 19 33C20 24 27 18 35 18Z"/></g><circle cx="34" cy="32" r="6.5" fill="currentColor"/></svg><strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Import text</button><button id="startReading">Start from a reading</button></div></div></main>
 <div hidden id="floatBar"></div><input hidden id="inlineLabel" aria-label="Connection label"><button id="exitZen">Exit full screen</button><button hidden id="unfocus">Exit focus · Esc</button>
 <dialog id="help"><h2>Keyboard shortcuts</h2><div class="keys">
-<section><h3>Build</h3><p><kbd>N</kbd> New note</p><p><kbd>Tab</kbd> Add a reason</p><p><kbd>Enter</kbd> Add another like this</p><p><kbd>F2</kbd> Edit selected note</p><p><kbd>C</kbd> Connect</p><p><kbd>L</kbd> Tidy layout</p><p><kbd>K</kbd> Check my argument</p><p><kbd>X</kbd> What if this is wrong?</p><p><kbd>R</kbd> Reading</p></section>
+<section><h3>Build</h3><p><kbd>N</kbd> New note</p><p><kbd>Tab</kbd> Add a reason</p><p><kbd>Enter</kbd> Add another like this</p><p><kbd>F2</kbd> Edit selected note</p><p><kbd>C</kbd> Connect</p><p><kbd>L</kbd> Tidy layout</p><p><kbd>I</kbd> Import text</p><p><kbd>K</kbd> Check my argument</p><p><kbd>X</kbd> What if this is wrong?</p><p><kbd>R</kbd> Reading</p></section>
 <section><h3>Move around</h3><p><kbd>← ↑ ↓ →</kbd> Next note</p><p><kbd>F</kbd> Fit to screen</p><p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Gist, reasons, all</p><p><kbd>Space</kbd> + drag to pan</p><p><kbd>M</kbd> Minimap</p><p><kbd>Ctrl F</kbd> Find</p><p><kbd>Ctrl K</kbd> All commands</p></section>
 <section><h3>Present</h3><p><kbd>P</kbd> Start presenting</p><p><kbd>→</kbd> or <kbd>Space</kbd> Next step</p><p><kbd>←</kbd> Previous step</p><p><kbd>Esc</kbd> Exit</p></section>
 <section><h3>Keep</h3><p><kbd>Ctrl S</kbd> Save file</p><p><kbd>Ctrl O</kbd> Open file</p><p><kbd>Ctrl Z</kbd> Undo</p><p><kbd>Shift</kbd> + drag to select many</p><p><kbd>Ctrl G</kbd> Group selected</p></section>
@@ -3337,7 +3337,7 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
 <div id="menu" class="menu" tabindex="-1" hidden></div>
 <dialog id="findDialog"><h2>Find notes</h2><div class="search-row"><input id="findQuery" placeholder="Search notes…" aria-label="Search notes"><select id="findType" aria-label="Filter note type"><option value="">All types</option></select></div><div id="findResults"></div><div class="actions"><button id="clearFilter">Clear filter</button><button id="applyFilter" class="primary">Apply filter</button><button data-close="findDialog">Close</button></div></dialog>
 <dialog id="gallery" aria-labelledby="galTitle"><div class="galHead"><h2 id="galTitle">Templates</h2><div id="galKeep" hidden><label><input type="checkbox" id="keepWords"> Use my words</label></div><div id="galMode" role="group" aria-label="Start with" hidden><button data-mode="blank">Blank</button><button data-mode="example">Example</button></div><div id="galTabs" role="group" aria-label="Show templates for"></div><button data-close="gallery" aria-label="Close">✕</button></div><div id="galMain"><div id="galBody"></div><aside id="galView" aria-label="Preview" aria-live="polite"></aside></div>
-<div class="galFoot"><span>Or start another way:</span><button id="galleryText" type="button">Type it as text</button><button id="galleryReading" type="button">From a reading</button><button id="starter" type="button">Sample map</button><span id="galPacks"></span><button id="loadExamples" type="button" title="Choose an examples or templates file (.json)">Load a file…</button></div></dialog>
+<div class="galFoot"><span>Or start another way:</span><button id="galleryText" type="button">Import text</button><button id="galleryReading" type="button">From a reading</button><button id="starter" type="button">Sample map</button><span id="galPacks"></span><button id="gallerySave" type="button" title="Keep this map's structure to use again">Save my map as a template…</button><button id="loadExamples" type="button" title="Choose an examples or templates file (.json)">Load a file…</button></div></dialog>
 <dialog id="exchange"><h2 id="exchangeTitle">Send to an AI assistant</h2><textarea id="payload" spellcheck="false" aria-label="Argument topology data"></textarea><div id="exchangeMsg" class="label"></div><div class="actions"><button data-close="exchange">Close</button><button id="copy" class="primary">Copy prompt</button><button id="appendArg" hidden>Add alongside</button><button id="apply" class="primary" hidden>Replace map</button></div></dialog>
 <dialog id="versionDialog"><h2>Version history</h2><div id="versionSaveRow"><input id="versionName" aria-label="Version name" placeholder="Name this version (optional)" maxlength="100"><button id="saveVersion" class="primary">Save version</button></div><div id="versionMsg" role="status"></div><div id="versionList"></div><div class="actions"><input type="file" id="historyFile" accept=".json,application/json" hidden><button id="importHistory">Import history</button><button id="backupHistory">Download history</button><button data-close="versionDialog">Close</button></div></dialog>
 <div id="presenter" role="region" aria-label="Presentation controls" hidden><button id="presExit" title="Exit (Esc)">✕</button><div id="presText" aria-live="polite"></div><div id="presDots" aria-hidden="true"></div><span id="presCount"></span><button id="presFull" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button><button id="presPrev" aria-label="Previous step">←</button><button id="presNext" class="primary" aria-label="Next step">→</button></div>
@@ -3352,7 +3352,7 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
 <div id="announce" class="srOnly" aria-live="polite"></div>
 <input id="openInput" type="file" accept=".json,.html,.txt,.md,application/json,text/html,text/plain,text/markdown" hidden><input id="examplesInput" type="file" accept=".json,application/json" hidden><input id="compareInput" type="file" accept=".json,.html,application/json,text/html" hidden>
 <dialog id="askDialog"><form method="dialog"><h2 id="askTitle"></h2><p id="askText"></p><input id="askInput" maxlength="90" autocomplete="off"><div class="actions"><button type="button" id="askCancel">Cancel</button><button id="askAlt" value="alt"></button><button id="askOk" value="ok" class="primary"></button></div></form></dialog>
-<dialog id="textDialog"><h2>Type it as text</h2><p>One idea per line. Indent a line to say it belongs to the line above. Start it with <b>because</b>, <b>evidence</b>, <b>but</b> or <b>reply</b>.</p>
+<dialog id="textDialog"><h2>Import text</h2><p>Paste your argument, or type it. One idea per line. Indent a line to say it belongs to the line above. Start it with <b>because</b>, <b>evidence</b>, <b>but</b> or <b>reply</b>.</p>
 <div class="textSplit"><textarea id="textInput" spellcheck="true" aria-label="Argument as text"></textarea><div id="textPreview" role="img" aria-label="Preview of the map"></div></div><div id="textMsg" class="label" role="status"></div>
 <div class="actions"><button data-close="textDialog">Cancel</button><button id="textBeside">Add beside my map</button><button id="textMake" class="primary">Make the map</button></div></dialog>
 <dialog id="mineDialog"><h2>Save as my template</h2><p>Keeps the shape of this argument, so you can start from it again.</p><label class="field">Name<input id="mineName" maxlength="60" autocomplete="off"></label><label class="field">Use it when…<input id="mineWhen" maxlength="120" autocomplete="off" placeholder="Optional"></label><label class="tickRow"><input type="checkbox" id="mineWords"> Keep my text as a worked example</label><div class="actions"><button data-close="mineDialog">Cancel</button><button id="mineSave" class="primary">Save template</button></div></dialog>
@@ -8161,47 +8161,25 @@ $('file').onclick = e => {
     y = b.bottom + 4,
     root = () =>
       showMenu(x, y, [
-        ['Open…', openFile, 'Ctrl+O'],
+        ['Open file…', openFile, 'Ctrl+O'],
+        ['Import text…', () => openText(), 'I'],
         ['Save file', saveFile, 'Ctrl+S'],
         null,
         ['Share as a web page…', openShare],
-        ['Save as my template…', () => openMine()],
-        ['Turn into a puzzle…', () => askPuzzle()],
-        ['Print or save as PDF…', printMap],
-        ['Compare with another map…', pickCompare],
-        ['Copy as text', copyOutline],
         [
-          'Save as image ›',
+          'Export ›',
           () =>
             showMenu(x, y, [
               ['‹ Back', root],
               null,
-              ['PNG · for slides', () => exportImage('png')],
-              ['SVG · stays sharp at any size', () => exportImage('svg')]
+              ['Picture for slides (PNG)', () => exportImage('png')],
+              ['Picture that stays sharp (SVG)', () => exportImage('svg')],
+              ['Print or save as PDF…', printMap],
+              ['Copy as text', copyOutline]
             ])
         ],
         null,
-        [
-          'AI assistant ›',
-          () =>
-            showMenu(x, y, [
-              ['‹ Back', root],
-              null,
-              ['Send this map…', () => openExchange()],
-              ['Paste a reply…', () => openExchange(true)]
-            ])
-        ],
-        [
-          'Versions ›',
-          () =>
-            showMenu(x, y, [
-              ['‹ Back', root],
-              null,
-              ['Save a version…', () => openHistory(true), 'Ctrl+Shift+S'],
-              ['Version history…', () => openHistory()]
-            ])
-        ],
-        null,
+        ['Version history…', () => openHistory()],
         ...(EMBED ? [['Restore the shared original…', restoreShared]] : []),
         ['Clear canvas…', clearCanvas]
       ]);
@@ -8210,25 +8188,42 @@ $('file').onclick = e => {
 $('more').onclick = e => {
   const b = e.currentTarget.getBoundingClientRect(),
     x = b.right - 245,
-    y = b.bottom + 4;
-  showMenu(x, y, [
-    ['Connect notes', () => beginConnect(selected), 'C'],
-    ['Tidy the map ›', openTidy],
-    ['What if this is wrong?', () => startWhatIf(), 'X'],
-    ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
-    null,
-    ['Find notes…', openFind, 'Ctrl+F'],
-    ...(filterState.q || filterState.type ? [['Clear active filter', clearFilter]] : []),
-    ['All commands…', palette, 'Ctrl+K'],
-    null,
-    ...(argumentNames().length ? [['Arguments on this canvas ›', () => argumentsMenu(x, y)]] : []),
-    ['Legend', toggleLegend, prefs.legend ? '✓' : ''],
-    ['Minimap', toggleMinimap, miniVisible ? '✓' : 'M'],
-    ['Display settings ›', () => optionsMenu(x, y)],
-    null,
-    ['Quick guide', () => showGuide(true)],
-    ['Keyboard shortcuts', help, '?']
-  ]);
+    y = b.bottom + 4,
+    back = ['‹ Back', () => root()],
+    root = () =>
+      showMenu(x, y, [
+        ['Connect notes', () => beginConnect(selected), 'C'],
+        ['Tidy the map ›', openTidy],
+        ['What if this is wrong?', () => startWhatIf(), 'X'],
+        ['Turn into a puzzle…', () => askPuzzle()],
+        ['Compare with another map…', pickCompare],
+        ['Reading', () => toggleReading(), $('reading').hidden ? 'R' : '✓'],
+        [
+          'AI assistant ›',
+          () =>
+            showMenu(x, y, [back, null, ['Send this map…', () => openExchange()], ['Paste a reply…', () => openExchange(true)]])
+        ],
+        null,
+        ['Find notes…', openFind, 'Ctrl+F'],
+        ...(filterState.q || filterState.type ? [['Clear active filter', clearFilter]] : []),
+        ['All commands…', palette, 'Ctrl+K'],
+        ...(argumentNames().length ? [['Arguments on this canvas ›', () => argumentsMenu(x, y)]] : []),
+        null,
+        [
+          'View ›',
+          () =>
+            showMenu(x, y, [
+              back,
+              null,
+              ['Legend', toggleLegend, prefs.legend ? '✓' : ''],
+              ['Minimap', toggleMinimap, miniVisible ? '✓' : 'M'],
+              ['Display settings ›', () => optionsMenu(x, y)]
+            ])
+        ],
+        ['Quick guide', () => showGuide(true)],
+        ['Keyboard shortcuts', help, '?']
+      ]);
+  root();
 };
 $('present').onclick = () => startPresent();
 $('add').onclick = e => {
@@ -8409,6 +8404,10 @@ window.addEventListener('keydown', e => {
   } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
     if (k === 'n') $('add').click();
     if (k === 'c') $('connect').click();
+    if (k === 'i') {
+      e.preventDefault();
+      openText();
+    }
     if (k === 'k') $('check').click();
     if (k === 'x') startWhatIf();
     if (k === 'r') toggleReading();
@@ -8437,19 +8436,27 @@ window.addEventListener('blur', () => {
   space = false;
   canvas.classList.remove('pan');
 });
+// Paste on the canvas: copied notes, a whole map, or an argument written as text.
 document.addEventListener('paste', e => {
   if (locked() || e.target.matches('input,textarea,select') || document.querySelector('dialog[open]')) return;
+  const text = e.clipboardData.getData('text/plain');
+  let d = null;
   try {
-    const d = JSON.parse(e.clipboardData.getData('text/plain'));
-    if (d.format !== 'argument-canvas-subgraph-v1') throw Error();
-    const validated = valid(d);
+    d = valid(JSON.parse(text));
+  } catch {}
+  if (d) {
     e.preventDefault();
-    pasteSubgraph(center(), validated);
-  } catch {
-    if (clipboard) {
-      e.preventDefault();
-      pasteSubgraph();
-    }
+    JSON.parse(text).format === 'argument-canvas-subgraph-v1' ? pasteSubgraph(center(), d) : offerMap(d);
+  } else if (isOutline(text)) {
+    e.preventDefault();
+    offerMap(valid(parseText(text)));
+  } else if (clipboard) {
+    e.preventDefault();
+    pasteSubgraph();
+  } else if (text.trim().includes('\n')) {
+    // Ordinary writing: show how it would be read before anything changes.
+    e.preventDefault();
+    openText(text);
   }
 });
 function uiText(tag, text, cls) {
@@ -8730,7 +8737,7 @@ function palette() {
       ['Share as a web page', openShare],
       ['Save as my template', () => openMine()],
       ['Turn into a puzzle', () => askPuzzle()],
-      ['Type an argument as text', openText],
+      ['Import text', () => openText()],
       ['Start from a reading', () => toggleReading(true)],
       ['Copy as text', copyOutline],
       ['Print or save as PDF', printMap],
@@ -10006,11 +10013,21 @@ function readLine(raw) {
   if (line && !/^[A-Z]/.test(written)) line = line[0].toUpperCase() + line.slice(1);
   return { depth: raw.match(/^ */)[0].length, kind, named, line };
 }
+// Agents often wrap a map in ``` lines; those are not ideas.
+const FENCE = /^\s*```/;
+// Does this look like an argument written as text, rather than ordinary writing?
+function isOutline(text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim() && !FENCE.test(l));
+  return lines.length > 1 && lines.some(l => /:/.test(l) && readLine(l).kind);
+}
 function readText(text) {
   const nodes = [],
     edges = [],
     stack = [],
-    lines = text.replace(/\t/g, '    ').split(/\r?\n/);
+    lines = text
+      .replace(/\t/g, '    ')
+      .split(/\r?\n/)
+      .filter(l => !FENCE.test(l));
   let title = '';
   const first = lines.findIndex(l => l.trim());
   if (/^# \S/.test(lines[first])) title = lines.splice(first, 1)[0].slice(2).trim();
@@ -10181,13 +10198,16 @@ function previewText() {
   const d = parseText($('textInput').value),
     ok = d.nodes.length > 0;
   $('textPreview').replaceChildren(...(ok ? [graphMini(d.items, d.edges)] : []));
-  $('textMsg').textContent = ok ? d.nodes.length + (d.nodes.length === 1 ? ' note' : ' notes') : 'Start with your conclusion.';
+  $('textMsg').textContent = ok
+    ? d.nodes.length + (d.nodes.length === 1 ? ' note' : ' notes')
+    : 'Paste or type your argument. The gray lines show an example.';
   $('textMake').disabled = $('textBeside').disabled = !ok;
 }
 function openText(text) {
   finishEdit();
   if ($('gallery').open) $('gallery').close();
-  $('textInput').value = typeof text === 'string' ? text : SAMPLE;
+  $('textInput').value = typeof text === 'string' ? text : '';
+  $('textInput').placeholder = SAMPLE;
   $('textBeside').hidden = !nodes.length;
   $('textMake').textContent = nodes.length ? 'Replace my map' : 'Make the map';
   previewText();
@@ -10227,6 +10247,10 @@ $('textBeside').onclick = () => {
   appendArgument(d);
 };
 $('galleryText').onclick = () => openText();
+$('gallerySave').onclick = () => {
+  $('gallery').close();
+  openMine();
+};
 $('startText').onclick = () => openText();
 $('startStructure').onclick = () => openGallery();
 $('startClaim').onclick = () => {
@@ -11520,6 +11544,7 @@ function openGallery(keep = false, scope = null) {
   galQuiz = null;
   reshapeScope = scope;
   wantKeep = keep === true;
+  $('gallerySave').hidden = nodes.length < 2;
   drawGallery();
   if (!$('gallery').open) $('gallery').showModal();
 }

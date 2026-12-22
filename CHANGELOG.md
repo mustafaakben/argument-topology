@@ -2,6 +2,12 @@
 
 What changed, newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- **File → Import text** brings an argument in as text. The I key opens it too.
+- Text can be pasted directly onto the canvas. The app asks before replacing a map.
+- A shorter File menu. Pictures, print and text are together under Export. Puzzle, Compare and the AI tools are in the ••• menu, and saving a template is in Templates.
+
 ## 1.0.1 · 2026-12-22
 
 - The five Walton argument schemes are approved and no longer a draft.

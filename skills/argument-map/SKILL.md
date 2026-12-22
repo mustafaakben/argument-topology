@@ -56,4 +56,4 @@ To use one idea twice, repeat its exact words and add `(see above)`.
 
 ## Open it
 
-The link opens the map in Argument Topology, and the map stays in that browser: the text after `#` is not sent to the server. For a long map, use **File → Open…** in the app and choose the text file. **File → Copy as text** brings a map back to you.
+The link opens the map in Argument Topology, and the map stays in that browser: the text after `#` is not sent to the server. For a long map, use **File → Open file** in the app and choose the text file. **File → Export → Copy as text** brings a map back to you.

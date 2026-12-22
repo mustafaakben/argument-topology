@@ -35,7 +35,7 @@ function palette() {
       ['Share as a web page', openShare],
       ['Save as my template', () => openMine()],
       ['Turn into a puzzle', () => askPuzzle()],
-      ['Type an argument as text', openText],
+      ['Import text', () => openText()],
       ['Start from a reading', () => toggleReading(true)],
       ['Copy as text', copyOutline],
       ['Print or save as PDF', printMap],

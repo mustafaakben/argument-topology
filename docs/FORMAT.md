@@ -32,7 +32,7 @@ A line without a word is a reason. The first line without one is a claim.
 
 ## Opening it
 
-Paste it into **Templates → Type it as text**, or save it as a `.txt` file and use **File → Open…**. A link can carry a whole map too: the app's address, then `#map=`, then the text, URL-encoded. The part after `#` is never sent to a server.
+Copy it and press **Ctrl+V** on the canvas, or choose **File → Import text**. A `.txt` file opens with **File → Open file**. A link can carry a whole map too: the app's address, then `#map=`, then the text, URL-encoded. The part after `#` is never sent to a server.
 
 ## Using one idea twice
 
