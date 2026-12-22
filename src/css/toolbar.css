@@ -346,7 +346,7 @@ body:has(#guide:not([hidden])) #status {
 .presenting #canvas:not(.wholeMap) :is(#groups, #edges > circle, #edges > line) {
   visibility: hidden;
 }
-@media (max-width: 880px) {
+@media (max-width: 1080px) {
   #top .topaction:not(.primary) span {
     display: none;
   }

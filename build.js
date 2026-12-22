@@ -59,6 +59,7 @@ const logo = asset('logo.svg')
   .replace('<svg', '<svg class="logo" aria-hidden="true"');
 const page = read('page.html')
   .replace('{{styles}}\n', () => styles)
+  .replace('{{version}}', () => require('./package.json').version)
   .replace('{{icon}}', () => encodeURIComponent(asset('icon.svg')))
   .replaceAll('{{logo}}', () => logo)
   .replace('{{scripts}}\n', () => scripts);

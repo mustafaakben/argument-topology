@@ -109,6 +109,22 @@ module.exports =
       )
     );
     ok('templates are there on a phone', await pg.evaluate(() => $('templates').offsetWidth > 0));
+    // Found while making the README pictures: a tool in use must not push Present off the screen, even with a long title.
+    const pushed = [];
+    for (const w of [390, 660, 900, 1081, 1200]) {
+      await pg.setViewport({ width: w, height: 760 });
+      await wait(60);
+      pushed.push(
+        await pg.evaluate(w => {
+          $('name').value = 'A rather long title for one argument map about school';
+          startWhatIf();
+          const over = Math.round($('present').getBoundingClientRect().right - innerWidth);
+          endWhatIf();
+          return over > 0 ? w + ': ' + over : '';
+        }, w)
+      );
+    }
+    ok('Present stays on screen while a tool is in use', !pushed.join(''), pushed);
     await pg.setViewport({ width: 390, height: 760 });
     await pg.evaluate(() => openGallery());
     await wait(200);

@@ -1,23 +1,24 @@
-<img src="assets/icon.svg" width="72" alt="">
+<div align="center">
+
+<img src="assets/icon.svg" width="88" alt="">
 
 # Argument Topology
 
-**See the shape of an argument.** Map your point, the reasons behind it, and the objections against it.
+**See the shape of an argument.**
 
-A small, free app for thinking, teaching and discussion. It is one web page: no account, nothing to install.
+Type what you think. Watch it become a map. Then try to break it.
 
-![A small map: two reasons and an objection around one conclusion](assets/screenshot.png)
+### [▶ Open the app](https://mustafaakben.github.io/argument-topology/) &nbsp;·&nbsp; [⬇ Download one file](https://github.com/mustafaakben/argument-topology/releases/latest/download/index.html)
 
-## Start
+Free · No account · Nothing to install · Works offline
 
-- **Use it online:** [open the app](https://mustafaakben.github.io/argument-topology/)
-- **Keep your own copy:** download [`index.html`](https://github.com/mustafaakben/argument-topology/raw/main/index.html) (right-click, *Save link as*), then double-click it. It works offline.
+<img src="assets/demo.gif" width="860" alt="Typing five short lines of text turns them into an argument map, which is then presented one idea at a time">
 
-It works in current versions of Chrome, Edge, Firefox and Safari. A computer or tablet is most comfortable; a phone is fine for reading and small changes.
+</div>
 
-## Write an argument as text
+## Your first map in one minute
 
-Choose **Templates → Type it as text**. One idea per line; indent a line to say what it belongs to.
+Open the app, choose **Templates → Type it as text**, and write one idea per line. Indent a line to say what it belongs to.
 
 ```
 Conclusion: School should start later
@@ -27,33 +28,65 @@ Conclusion: School should start later
     reply: Open the building early
 ```
 
-The app draws the map. **File → Copy as text** turns any map back into words. [All the words you can use](docs/FORMAT.md)
+That's the whole language: **because**, **evidence**, **but**, **reply**. [A few more words](docs/FORMAT.md) are there when you want them.
 
-## What you can do
+## What you can do with it
 
-- **Build** with templates, step-by-step writing, or your own reading
-- **Test** an argument: *Check* looks for gaps, and *What if* (in the ••• menu) shows what falls when an idea is wrong
-- **Teach** by presenting one idea at a time, or by turning a map into a puzzle
-- **Share** a map as a single web page that anyone can open
+### 💥 Knock an idea out
 
-Ready-made examples: download [`everyday-education.json`](examples/everyday-education.json), then **Templates → Load a file…**. They were written to practise with and are not sourced facts. [`walton-schemes.json`](examples/walton-schemes.json) loads the same way: five common kinds of argument with critical questions to answer (a draft, after Walton, Reed & Macagno, 2008).
+What if one of your reasons is wrong? Click it and see what falls with it. *(••• → What if this is wrong?)*
 
-## Use it with an AI agent
+<img src="assets/what-if.png" width="720" alt="One reason is knocked out, and the conclusion falls with it">
 
-The [argument-map skill](skills/argument-map/SKILL.md) teaches Claude and other agents to turn a reading or a rough idea into a map you can open here. It drafts and asks questions; you decide. For Claude Code, copy the `skills/argument-map` folder into `.claude/skills` in your home folder, then ask: *"Map the argument in this article."*
+### 🧩 Turn it into a puzzle
 
-## Your work stays with you
+Shuffle a map and let students rebuild it. They get gentle feedback, not a grade. *(File → Turn into a puzzle)*
 
-Maps are saved in your own browser. There are no accounts and no tracking. To move a map to another computer, or to keep a safe copy, save it as a file. The app itself goes online only when you use *Tidy*, which can fetch a layout tool, and falls back to a built-in one offline.
+<img src="assets/puzzle.png" width="720" alt="A shuffled map with one correct link and one arrow pointing the wrong way">
 
-## Cite
+### 🔍 Ask better questions
 
-> Akben, M. (2026). *Argument Topology* [Computer software]. Elon University. https://github.com/mustafaakben/argument-topology
+*"An expert said so."* But is it their field? Do other experts agree? Load five classic kinds of argument, each with critical questions to answer.
 
-Mustafa Akben is Assistant Professor of Management and Director of AI Integration at Elon University ([ORCID](https://orcid.org/0000-0001-7382-9184)). GitHub's **Cite this repository** button gives other formats.
+<img src="assets/walton.png" width="720" alt="An argument from expert opinion with four critical questions attached">
 
-## Help improve it
+**And more:** start from a reading and highlight it into notes, present one idea at a time, compare two maps, or share a map as a single web page that anyone can open.
 
-People and AI agents are both welcome. Start with [AGENTS.md](AGENTS.md).
+## For teachers
+
+| Download | What's inside |
+|---|---|
+| [`everyday-education.json`](examples/everyday-education.json) | 20 worked examples, one for each template. Invented for practice, not sourced facts |
+| [`walton-schemes.json`](examples/walton-schemes.json) | Five argument schemes with critical questions. A draft, reworded for students after Walton, Reed & Macagno (2008) |
+
+In the app, choose **Templates → Load a file…** and pick the one you downloaded.
+
+A shared puzzle carries its answer inside the page, so use it for practice, not for graded work.
+
+## 🤖 For AI agents
+
+The [argument-map skill](skills/argument-map/SKILL.md) teaches Claude and other agents to turn a reading or a rough idea into a map you can open here. **The agent drafts and asks. You decide.** It never invents evidence: when support is missing, it says so.
+
+For Claude Code, copy the `skills/argument-map` folder into `.claude/skills` in your home folder, then ask:
+
+> Map the argument in this article.
+
+## Your work stays yours
+
+Maps are saved in your own browser, with no accounts and no tracking. To keep a safe copy or move to another computer, use **File → Save file**. The app goes online only for *Tidy*, which can fetch a layout tool and has a built-in one for when you are offline.
+
+It works in current versions of Chrome, Edge, Firefox and Safari. A computer or tablet is most comfortable; a phone is fine for reading and small changes.
+
+## Cite it
+
+> Akben, M. (2026). *Argument Topology* (Version 1.0.0) [Computer software]. https://github.com/mustafaakben/argument-topology
+
+**Mustafa Akben** is Assistant Professor of Management and Director of AI Integration at Elon University · [ORCID 0000-0001-7382-9184](https://orcid.org/0000-0001-7382-9184)
+
+GitHub's **Cite this repository** button gives other formats.
+
+## Join in
+
+Ideas, classroom stories and fixes are welcome, from people and AI agents alike. Start with [AGENTS.md](AGENTS.md), see what's next in [TASKS.md](TASKS.md), and what changed in [CHANGELOG.md](CHANGELOG.md).
 
 [MIT License](LICENSE) · [Bundled font and icons](THIRD-PARTY.md)
