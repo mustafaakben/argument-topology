@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: If you use this app in teaching or research, please cite it.
+message: If you use this application in teaching or research, please cite it.
 title: Argument Topology
 type: software
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-22"
-abstract: A small, standalone argument-mapping app for thinking, teaching and AI agents.
+abstract: "Argument Topology is an application for mapping arguments. It draws a claim, the reasons that support it, the evidence beneath those reasons and the objections they must answer, so that the structure of an argument can be examined, taught and disputed. It is a single HTML file that runs in a browser without installation, an account or a connection."
 authors:
   - family-names: Akben
     given-names: Mustafa
