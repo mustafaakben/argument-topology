@@ -34,8 +34,9 @@ module.exports =
     ok('ordinary punctuation is fine', fine.code === 0 && !fine.out.includes('Fix:'), fine.out);
     ok(
       'checker names an unanswered objection',
-      check('open', 'Conclusion: A\n  but: B').out.includes('No reply to this objection: "B"')
+      check('open', 'Conclusion: A\n  but: B').out.includes('No direct reply to this objection: "B"')
     );
+    ok('a limit needs no reply', !check('limit', 'Conclusion: A\n  however: B').out.includes('No direct reply'));
     ok(
       'a long map is given as a file',
       check(

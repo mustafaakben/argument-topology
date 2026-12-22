@@ -182,7 +182,9 @@ function checkText(text) {
   for (const n of map.nodes) {
     if (n.type === 'Premise' && !map.edges.some(e => e.to === n.id))
       consider.push('Nothing supports this reason yet: ' + short(n));
-    if (n.type === 'Counterargument' && !under(n, 'Resolves')) consider.push('No reply to this objection: ' + short(n));
+    // A limit the writer grants ("however") may need no answer; an objection does.
+    if (map.edges.some(e => e.from === n.id && e.type === 'Contradicts') && !under(n, 'Resolves'))
+      consider.push('No direct reply to this objection: ' + short(n));
     if (n.text.length > 160) consider.push('Long for one note; is it more than one idea? ' + short(n));
   }
   return { map, fix, consider };
@@ -199,7 +201,7 @@ if (typeof require !== 'undefined' && require.main === module) {
     list = (title, items) => items.length && console.log('\n' + title + '\n' + items.map(x => '- ' + x).join('\n'));
   console.log((fix.length ? 'Not ready' : 'Valid') + ': ' + map.nodes.length + ' notes, ' + map.edges.length + ' links.');
   list('Fix:', fix);
-  list('Consider (tell the person; do not invent answers):', consider);
+  list('Consider (raise the ones that matter; do not invent answers):', consider);
   if (!fix.length) {
     const link = APP + '#map=' + encodeURIComponent(text.trim()).replace(/[()']/g, c => '%' + c.charCodeAt(0).toString(16));
     // Very long links are cut off by some programs; the text file always works.

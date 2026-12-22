@@ -10034,10 +10034,55 @@ function writeText({ title, nodes, edges }) {
 // ---- text to map, and map to text ----
 const SAMPLE =
   'Conclusion: Allow AI feedback on first drafts\n  because: It is available while students are still writing\n    evidence: Add a source or an example here\n  but: Students may accept changes they do not understand\n    reply: Ask them to explain one change they kept';
+// An outline is a tree, so draw it as one: the conclusion on the right, every idea beside what it belongs to.
+// Each branch keeps a band of its own from top to bottom, so notes can never overlap.
+function treePositions(items, links) {
+  const size = new Map(items.map(i => [i.id, i])),
+    above = new Map(items.map(i => [i.id, links.filter(l => l.from === i.id).map(l => l.to)])),
+    below = new Map(items.map(i => [i.id, []])),
+    deep = new Map(),
+    top = new Map();
+  for (const [id, to] of above) if (to.length) below.get(to[0]).push(id);
+  // An idea used twice sits left of everything it supports.
+  const depthOf = (id, path = new Set()) => {
+    if (deep.has(id)) return deep.get(id);
+    if (path.has(id)) return 0;
+    path.add(id);
+    const d = Math.max(-1, ...above.get(id).map(up => depthOf(up, path))) + 1;
+    path.delete(id);
+    if (!path.size) deep.set(id, d);
+    return d;
+  };
+  let y = 0;
+  const place = id => {
+    const start = y,
+      h = size.get(id).h;
+    top.set(id, start);
+    const kids = below.get(id).filter(k => !top.has(k)),
+      branch = kids.flatMap(place);
+    if (kids.length) {
+      const middle = k => top.get(k) + size.get(k).h / 2,
+        at = (middle(kids[0]) + middle(kids.at(-1)) - h) / 2;
+      if (at < start) for (const k of branch) top.set(k, top.get(k) + start - at);
+      if (at < start) y += start - at;
+      top.set(id, Math.max(start, at));
+    }
+    y = Math.max(y, top.get(id) + h + 36);
+    return [id, ...branch];
+  };
+  for (const { id } of items)
+    if (!above.get(id).length) {
+      place(id);
+      y += 60;
+    }
+  for (const { id } of items) if (!top.has(id)) place(id);
+  const far = Math.max(0, ...items.map(i => depthOf(i.id)));
+  return items.map(i => ({ id: i.id, x: (far - depthOf(i.id)) * 332, y: Math.round(top.get(i.id)) }));
+}
 function parseText(text) {
   const map = readText(text),
     items = map.nodes.map(n => ({ id: n.id, ...geom({ ...n, w: 232, x: 0, y: 0 }) })),
-    spots = new Map(fallbackPositions(items, map.edges, 'LR').map(p => [p.id, p])),
+    spots = new Map(treePositions(items, map.edges).map(p => [p.id, p])),
     at = id => ({ x: spots.get(id).x, y: spots.get(id).y });
   for (const n of map.nodes) noteHeights.delete(n.id);
   return {

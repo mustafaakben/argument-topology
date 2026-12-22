@@ -81,6 +81,33 @@ module.exports =
           nodes.length === 6 && edges.length === 6 && !nodes.map(geom).some((a, i, g) => g.some((c, j) => j > i && overlap(a, c)))
       )
     );
+    const trees = await pg.evaluate(() => {
+      // Many random outlines, with long notes, shared ideas and loops: nothing may overlap or point backwards without cause.
+      let seed = 7;
+      const rnd = n => (seed = (seed * 16807) % 2147483647) % n,
+        bad = [];
+      for (let k = 0; k < 150; k++) {
+        let depth = 0;
+        const said = [],
+          text = Array.from({ length: 2 + rnd(24) }, (_, i) => {
+            depth = i ? Math.min(depth + 1, rnd(5)) : 0;
+            const again = said.length > 2 && !rnd(6),
+              words = again ? said[rnd(said.length)] : 'Idea ' + i + ' word'.repeat(rnd(30));
+            if (!again) said.push(words);
+            return '  '.repeat(depth) + 'because: ' + words + (again ? ' (see above)' : '');
+          }).join('\n');
+        const d = parseText(text),
+          at = new Map(d.items.map(n => [n.id, n]));
+        if (
+          d.items.some(n => !Number.isFinite(n.x + n.y)) ||
+          d.items.some((a, i) => d.items.some((c, j) => j > i && overlap(a, c)))
+        )
+          bad.push(text);
+        if (!text.includes('see above') && d.edges.some(e => at.get(e.to).x - at.get(e.from).x !== 332)) bad.push('far: ' + text);
+      }
+      return bad;
+    });
+    ok('150 random outlines: no overlap, every idea beside its parent', !trees.length, trees.slice(0, 1));
     await pg.evaluate(() => openText());
     await wait(250);
     await shot('text');

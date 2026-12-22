@@ -11,6 +11,7 @@ Put your name on a task before you start it. Keep tasks small.
 ## Then: ready to publish
 
 - [ ] Simplify the first screen; tuck advanced tools away
+- [ ] Keep the first-use "Try it" card from covering notes
 - [ ] Try it on a tablet and in Edge, Firefox and Safari
 - [ ] Owner approves, then publish, turn on GitHub Pages and test every README link
 

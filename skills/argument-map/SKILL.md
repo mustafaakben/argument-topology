@@ -31,9 +31,9 @@ Conclusion: School should start later
 | `evidence` | Data, a source or an example that is really there |
 | `but` | An objection |
 | `however` | A limit: true, but only partly |
-| `reply` | An answer to an objection |
+| `reply` | An answer. Put it under the exact line it answers |
 | `question` | Something still open |
-| `gap` | Something missing |
+| `gap` | Support the text claims to have but does not give, such as "research shows" with no source |
 
 To use one idea twice, repeat its exact words and add `(see above)`.
 
@@ -43,16 +43,16 @@ To use one idea twice, repeat its exact words and add `(see above)`.
 2. **Add the reasons, then what supports each one.** Put each line under the idea it truly supports, not simply where it appears in the text.
 3. **Add the objections and replies** that the text itself contains.
 4. **Check it.** Save the map as a `.txt` file and run `check.js` from this skill's folder: `node check.js my-map.txt`. Fix everything under "Fix". Without Node, check the indents and words by eye, and say you did.
-5. **Hand it over.** Give the map as text, the link or file from the checker, and at most three questions worth thinking about. "Consider" items are good material for these.
+5. **Hand it over.** Show the map as text, then the link (as a short clickable phrase, since it is long). End with the two or three questions most worth thinking about. Choose them from the checker's "Consider" list or your own reading; do not recite the whole list.
 
 ## Rules
 
-- **Never invent evidence**, sources, numbers or quotations. If support is missing, write a `gap`.
+- **Never invent evidence**, sources, numbers or quotations. A claim with no source is a reason, not evidence. The checker lists reasons that nothing supports, so they need no `gap`.
 - **Keep the writer's meaning.** Shorten, but do not strengthen, soften or correct it.
 - **Mark your own ideas.** If you add a reason, objection or reply that is not in the text, end the line with `[suggested]`. Add these only when asked, or offer them separately.
 - **Do not judge** whether the argument is right. Show where it is thin and ask.
 - **A student's own work stays theirs.** Prefer a question to a finished answer.
-- **Keep it small.** One idea per note, in under 20 words. Aim for 5 to 15 notes, and leave out background that does no work in the argument.
+- **Keep it small.** One idea per note, in under 20 words. Most readings need 5 to 20 notes. Leave out background that does no work in the argument.
 
 ## Open it
 
