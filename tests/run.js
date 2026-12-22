@@ -69,7 +69,8 @@ async function open({ w = 1366, h = 768, offline = false, keep, storage } = {}) 
       clearTimeout(timer);
     }
   };
-  const lanes = Math.max(2, Math.min(8, Math.floor(require('os').cpus().length / 2)));
+  // A few browsers at a time keeps the computer usable. For more speed: LANES=8 npm test
+  const lanes = Number(process.env.LANES) || 3;
   await Promise.all(Array.from({ length: lanes }, worker));
   await Promise.all([...browsers].map(b => b.close().catch(() => {})));
   const failed = results.filter(r => !r.passed);
