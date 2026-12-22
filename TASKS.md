@@ -5,7 +5,6 @@ Put your name on a task before you start it. Keep tasks small.
 ## Next
 
 - [ ] Owner reviews the five Walton samples, then decide: keep as a file, add more, or build in
-- [ ] Owner approves, then publish, turn on GitHub Pages and test every README link
 
 ## Later
 
@@ -14,6 +13,7 @@ Put your name on a task before you start it. Keep tasks small.
 
 ## Done
 
+- [x] Published version 1.0.0
 - [x] Simpler first screen and one-line hint
 - [x] Tested in Edge and Firefox, in Safari's engine, and at tablet and phone sizes
 - [x] Logo, browser-tab icon and README figures

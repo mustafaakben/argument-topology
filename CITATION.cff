@@ -3,6 +3,7 @@ message: If you use this app in teaching or research, please cite it.
 title: Argument Topology
 type: software
 version: 1.0.0
+date-released: "2026-12-22"
 abstract: A small, standalone argument-mapping app for thinking, teaching and AI agents.
 authors:
   - family-names: Akben

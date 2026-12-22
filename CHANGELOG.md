@@ -2,7 +2,7 @@
 
 What changed, newest first. Versions follow [semantic versioning](https://semver.org).
 
-## 1.0.0 · not yet published
+## 1.0.0 · 2026-12-22
 
 The first public version.
 
