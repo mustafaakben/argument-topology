@@ -9,10 +9,11 @@ Put your name on a task before you start it. Keep tasks small.
 ## Later
 
 - [ ] Try it on a real iPad, iPhone and Mac
-- [ ] One-page guide for teachers
 
 ## Done
 
+- [x] One-page guide for teachers
+- [x] Worked examples for the five Walton schemes
 - [x] Walton schemes approved
 - [x] Published version 1.0.0
 - [x] Archived on Zenodo with a DOI

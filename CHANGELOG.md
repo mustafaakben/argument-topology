@@ -2,6 +2,11 @@
 
 What changed, newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- A one-page [guide for teachers](docs/TEACHING.md).
+- Worked [examples for the five argument schemes](docs/SCHEMES.md), each with a link that opens its map.
+
 ## 1.1.0 · 2026-12-22
 
 - **File → Import text** brings an argument in as text. The I key opens it too.
