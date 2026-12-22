@@ -2,6 +2,7 @@
 
 Short reasons behind choices, so nobody has to rediscover them. Newest first.
 
+- **The cited DOI covers all versions** (10.5281/zenodo.25537634). Every GitHub release is archived by Zenodo automatically and permanently, so release only what is ready.
 - **Tools in use come to the toolbar.** Connect and What if live in the ••• menu, but their button appears while they are on, so there is always a visible way out.
 - **One arrowhead per color.** Safari cannot let an arrowhead borrow its line's color.
 - **The checker is built from the app's own format code**, so an agent and the app can never disagree about what a map says.

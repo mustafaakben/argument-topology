@@ -79,7 +79,9 @@ To examine the map yourself, download [`on-silencing-opinion.txt`](examples/on-s
 
 ## Citation
 
-Akben, M. (2026). *Argument Topology* (Version 1.0.1) [Computer software]. https://github.com/mustafaakben/argument-topology
+Akben, M. (2026). *Argument Topology* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25537634
+
+This DOI always leads to the latest version. Each version also has its own, listed on [Zenodo](https://doi.org/10.5281/zenodo.25537634).
 
 Mustafa Akben, Assistant Professor of Management and Director of AI Integration, Elon University. ORCID [0000-0001-7382-9184](https://orcid.org/0000-0001-7382-9184).
 

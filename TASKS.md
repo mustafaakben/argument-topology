@@ -15,6 +15,7 @@ Put your name on a task before you start it. Keep tasks small.
 
 - [x] Walton schemes approved
 - [x] Published version 1.0.0
+- [x] Archived on Zenodo with a DOI
 - [x] Simpler first screen and one-line hint
 - [x] Tested in Edge and Firefox, in Safari's engine, and at tablet and phone sizes
 - [x] Logo, browser-tab icon and README figures
