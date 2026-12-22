@@ -79,7 +79,7 @@ To examine the map yourself, download [`on-silencing-opinion.txt`](examples/on-s
 
 ## Citation
 
-Akben, M. (2026). *Argument Topology* (Version 1.0.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25537634
+Akben, M. (2026). *Argument Topology* (Version 1.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25537634
 
 This DOI always leads to the latest version. Each version also has its own, listed on [Zenodo](https://doi.org/10.5281/zenodo.25537634).
 

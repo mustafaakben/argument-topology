@@ -2,7 +2,7 @@
 
 What changed, newest first. Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.1.0 · 2026-12-22
 
 - **File → Import text** brings an argument in as text. The I key opens it too.
 - Text can be pasted directly onto the canvas. The app asks before replacing a map.
