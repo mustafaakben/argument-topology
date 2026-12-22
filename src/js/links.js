@@ -83,7 +83,7 @@ function wire(ev, id, side, edge = null, which = 'to') {
         'stroke-width': 2 / view.z,
         'stroke-dasharray': '6 3',
         fill: 'none',
-        'marker-end': 'url(#arrow)'
+        'marker-end': arrow('#6954c6')
       });
       $('ghost').replaceChildren(line);
     },
@@ -483,11 +483,11 @@ function arrangePorts(el, n) {
   const other = nodes
     .filter(m => m !== n && Math.abs(m.x - r.x) < r.w + (m.w || 188) + 40 * unit && !collapsedGroup(m.id))
     .map(m => geom(m));
-  function clear(x, y) {
+  function clear(x, y, wires = true) {
     const radius = 13 * unit,
       area = { x: x - radius, y: y - radius, w: 2 * radius, h: 2 * radius };
     if (other.some(rect => overlap(area, rect))) return false;
-    for (const path of nearby) {
+    for (const path of wires ? nearby : []) {
       if (path.label?.box && overlap(area, path.label.box)) return false;
       const line = path.samples;
       for (let j = 1; j < line.length; j++) {
@@ -509,7 +509,9 @@ function arrangePorts(el, n) {
     const offsets = [0];
     for (let d = 24; d < span; d += 12) offsets.push(-d, d);
     if (span > 13) offsets.push(-span, span);
-    const offset = offsets.find(d => clear(x + (dy ? d * unit : 0), y + (dx ? d * unit : 0)));
+    const at = d => [x + (dy ? d * unit : 0), y + (dx ? d * unit : 0)];
+    // Best is a free spot. If arrows fill that side, sit near a corner on top of them: adding a reason must always be possible.
+    const offset = offsets.find(d => clear(...at(d))) ?? [...offsets].reverse().find(d => clear(...at(d), false));
     if (offset === undefined) {
       port.setAttribute('data-blocked', '');
       continue;

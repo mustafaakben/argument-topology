@@ -76,6 +76,38 @@ module.exports =
         wide = await pg.evaluate(() => $('top').scrollWidth - $('top').clientWidth);
       ok('nothing covers a note at ' + w + ' wide', c.hint && !c.notes && !c.bars && wide <= 0, [c, wide]);
     }
+    ok(
+      'the bottom bar fits a phone',
+      await pg.evaluate(() => $('bottom').getBoundingClientRect().left >= 0 && $('fit').offsetWidth > 0)
+    );
+    // Found on an iPad: the + for adding a reason vanished when arrows filled that side.
+    const missing = [];
+    for (const w of [390, 820, 1366]) {
+      await pg.setViewport({ width: w, height: 800 });
+      missing.push(
+        ...(await pg.evaluate(w => {
+          fit();
+          return nodes.flatMap(n => {
+            select(n.id);
+            return [...$(n.id).querySelectorAll('.port.left')]
+              .filter(p => !p.offsetWidth || p.hasAttribute('data-blocked'))
+              .map(() => w + ' ' + n.text);
+          });
+        }, w))
+      );
+    }
+    ok('every note can always be given a reason', !missing.length, missing);
+    // Found in Safari: arrowheads must carry their own colour.
+    ok(
+      'every arrow has a head in its own colour',
+      await pg.evaluate(
+        () =>
+          [...paths.values()].every(p => {
+            const m = $(p.ink.getAttribute('marker-end').slice(5, -1));
+            return m && m.firstChild.getAttribute('stroke') === p.color;
+          }) && !document.documentElement.outerHTML.includes('"context-stroke"')
+      )
+    );
     ok('templates are there on a phone', await pg.evaluate(() => $('templates').offsetWidth > 0));
     ok('simple: no errors', !errs.length, errs);
     await b.close();

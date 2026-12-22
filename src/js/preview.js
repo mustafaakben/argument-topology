@@ -36,7 +36,7 @@ function templatePicture(tpl) {
         stroke: f[0],
         'stroke-width': 2.4,
         'stroke-dasharray': f[1] || 'none',
-        'marker-end': 'url(#arrow)'
+        'marker-end': arrow(f[0])
       })
     );
   }

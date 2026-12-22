@@ -244,14 +244,10 @@ function obstacleRoute(A, B, others, offset = 0, start, end) {
   }
   return null;
 }
-function drawEdges() {
-  hoverEdge = null;
-  paths.clear();
-  const svg = $('edges');
-  svg.replaceChildren();
-  const defs = svgEl('defs', {});
+// Safari cannot let an arrowhead borrow its line's colour, so every colour gets an arrowhead of its own.
+function arrowMarker(color) {
   const mark = svgEl('marker', {
-    id: 'arrow',
+    id: 'arrow-' + color.replace(/\W/g, ''),
     viewBox: '0 0 10 10',
     refX: 9,
     refY: 5,
@@ -265,12 +261,22 @@ function drawEdges() {
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
       fill: 'none',
-      stroke: 'context-stroke',
+      stroke: color,
       'stroke-width': 1.5
     })
   );
-  defs.append(mark);
-  svg.append(defs);
+  return mark;
+}
+function arrow(color) {
+  const mark = arrowMarker(color);
+  if (!$(mark.id)) $('arrows').append(mark);
+  return 'url(#' + mark.id + ')';
+}
+function drawEdges() {
+  hoverEdge = null;
+  paths.clear();
+  const svg = $('edges');
+  svg.replaceChildren();
   const geometry = visualGeometry(),
     shownEdges = visualEdges(),
     obstacles = [...geometry.values()].map(n => ({ x: n.x - 7, y: n.y - 7, w: n.w + 14, h: n.h + 14 })),
@@ -351,8 +357,8 @@ function drawEdges() {
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
       fill: 'none',
-      'marker-end': 'url(#arrow)',
-      'marker-start': e.both ? 'url(#arrow)' : 'none',
+      'marker-end': arrow(color),
+      'marker-start': e.both ? arrow(color) : 'none',
       'stroke-dasharray': dashOf(e),
       'pointer-events': 'none'
     });
@@ -360,6 +366,7 @@ function drawEdges() {
     Object.assign(paths.get(e.id), { ink, color });
     if (dropLine?.id === e.id) {
       ink.setAttribute('stroke', '#26a584');
+      ink.setAttribute('marker-end', arrow('#26a584'));
       ink.setAttribute('stroke-width', 4);
     }
     let mid = route(0.5);

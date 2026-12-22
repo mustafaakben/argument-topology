@@ -475,7 +475,11 @@ function fit() {
   const foot = $('guide').offsetWidth && innerWidth <= 900 ? 60 : 0;
   view.z = Math.max(
     0.15,
-    Math.min(1.1, (canvas.clientWidth - 120) / Math.max(1, r - l), (canvas.clientHeight - 130 - foot) / Math.max(1, b - t))
+    Math.min(
+      1.1,
+      (canvas.clientWidth - (innerWidth < 650 ? 36 : 120)) / Math.max(1, r - l),
+      (canvas.clientHeight - 130 - foot) / Math.max(1, b - t)
+    )
   );
   view.x = (canvas.clientWidth - (r - l) * view.z) / 2 - l * view.z;
   view.y = (canvas.clientHeight - foot - (b - t) * view.z) / 2 - t * view.z;

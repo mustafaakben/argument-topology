@@ -355,6 +355,12 @@ body:has(#guide:not([hidden])) #status {
   #top .logo {
     display: none;
   }
+  /* Fingers already pan, so a phone does not need the hand. */
+  #panTool,
+  #panTool + .sep,
+  #plus ~ .sep {
+    display: none;
+  }
   #top .topaction span {
     display: none;
   }

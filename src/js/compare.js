@@ -185,7 +185,7 @@ function drawGhosts() {
         'stroke-width': 1.6,
         'stroke-dasharray': '3 5',
         fill: 'none',
-        'marker-end': 'url(#arrow)'
+        'marker-end': arrow(familyOf(e)[0])
       })
     );
   }

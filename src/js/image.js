@@ -79,24 +79,20 @@ function exportSVG() {
       );
       textAt(root, g.title, r.x + 10, r.y + 19, { 'font-size': 12, 'font-weight': 600, fill: '#6955a3' });
     }
+  const heads = svgEl('defs', {});
+  heads.append(
+    ...[...paths.values()]
+      .map(p => p.color)
+      .filter((c, i, all) => c && all.indexOf(c) === i)
+      .map(arrowMarker)
+  );
+  root.append(heads);
   for (const child of $('edges').children) {
     if (child.getAttribute('stroke') === 'transparent') continue;
     let q = child.cloneNode(true);
     q.removeAttribute('class');
     q.removeAttribute('cursor');
     q.removeAttribute('pointer-events');
-    if (q.tagName.toLowerCase() === 'defs') {
-      const base = q.querySelector('marker');
-      q.replaceChildren();
-      for (const c of new Set(edges.map(e => familyOf(e)[0]))) {
-        const m = base.cloneNode(true);
-        m.id = 'arrow' + c.slice(1);
-        m.firstChild.setAttribute('stroke', c);
-        q.append(m);
-      }
-    }
-    for (const k of ['marker-end', 'marker-start'])
-      if (q.getAttribute(k)?.startsWith('url')) q.setAttribute(k, 'url(#arrow' + q.getAttribute('stroke').slice(1) + ')');
     root.append(q);
   }
   const ctx = document.createElement('canvas').getContext('2d');

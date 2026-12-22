@@ -1597,6 +1597,12 @@ body:has(#guide:not([hidden])) #status {
   #top .logo {
     display: none;
   }
+  /* Fingers already pan, so a phone does not need the hand. */
+  #panTool,
+  #panTool + .sep,
+  #plus ~ .sep {
+    display: none;
+  }
   #top .topaction span {
     display: none;
   }
@@ -3282,6 +3288,7 @@ body:not(.testing):not(.presenting) .s-open .kind::after {
 <button id="more" title="More tools and help" aria-label="More tools and help" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
 <button id="present" class="topaction primary" title="Present step by step (P)"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.500Z"/></svg><span>Present</span></button>
 </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="arrows"></defs></svg>
 <main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty"><svg class="logo" aria-hidden="true" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5"><path d="M32 6C48 6 59 17 58 33C57 49 46 58 31 58C16 58 6 47 6 32C6 17 17 6 32 6Z"/><path d="M35 18C44 18 48 25 47 34C46 43 39 47 31 47C23 47 18 41 19 33C20 24 27 18 35 18Z"/></g><circle cx="34" cy="32" r="6.5" fill="currentColor"/></svg><strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Type it as text</button><button id="startReading">Start from a reading</button></div></div></main>
 <div hidden id="floatBar"></div><input hidden id="inlineLabel" aria-label="Connection label"><button id="exitZen">Exit full screen</button><button hidden id="unfocus">Exit focus · Esc</button>
 <dialog id="help"><h2>Keyboard shortcuts</h2><div class="keys">
@@ -3915,14 +3922,10 @@ function obstacleRoute(A, B, others, offset = 0, start, end) {
   }
   return null;
 }
-function drawEdges() {
-  hoverEdge = null;
-  paths.clear();
-  const svg = $('edges');
-  svg.replaceChildren();
-  const defs = svgEl('defs', {});
+// Safari cannot let an arrowhead borrow its line's colour, so every colour gets an arrowhead of its own.
+function arrowMarker(color) {
   const mark = svgEl('marker', {
-    id: 'arrow',
+    id: 'arrow-' + color.replace(/\W/g, ''),
     viewBox: '0 0 10 10',
     refX: 9,
     refY: 5,
@@ -3936,12 +3939,22 @@ function drawEdges() {
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
       fill: 'none',
-      stroke: 'context-stroke',
+      stroke: color,
       'stroke-width': 1.5
     })
   );
-  defs.append(mark);
-  svg.append(defs);
+  return mark;
+}
+function arrow(color) {
+  const mark = arrowMarker(color);
+  if (!$(mark.id)) $('arrows').append(mark);
+  return 'url(#' + mark.id + ')';
+}
+function drawEdges() {
+  hoverEdge = null;
+  paths.clear();
+  const svg = $('edges');
+  svg.replaceChildren();
   const geometry = visualGeometry(),
     shownEdges = visualEdges(),
     obstacles = [...geometry.values()].map(n => ({ x: n.x - 7, y: n.y - 7, w: n.w + 14, h: n.h + 14 })),
@@ -4022,8 +4035,8 @@ function drawEdges() {
       'stroke-linecap': 'round',
       'stroke-linejoin': 'round',
       fill: 'none',
-      'marker-end': 'url(#arrow)',
-      'marker-start': e.both ? 'url(#arrow)' : 'none',
+      'marker-end': arrow(color),
+      'marker-start': e.both ? arrow(color) : 'none',
       'stroke-dasharray': dashOf(e),
       'pointer-events': 'none'
     });
@@ -4031,6 +4044,7 @@ function drawEdges() {
     Object.assign(paths.get(e.id), { ink, color });
     if (dropLine?.id === e.id) {
       ink.setAttribute('stroke', '#26a584');
+      ink.setAttribute('marker-end', arrow('#26a584'));
       ink.setAttribute('stroke-width', 4);
     }
     let mid = route(0.5);
@@ -4584,7 +4598,11 @@ function fit() {
   const foot = $('guide').offsetWidth && innerWidth <= 900 ? 60 : 0;
   view.z = Math.max(
     0.15,
-    Math.min(1.1, (canvas.clientWidth - 120) / Math.max(1, r - l), (canvas.clientHeight - 130 - foot) / Math.max(1, b - t))
+    Math.min(
+      1.1,
+      (canvas.clientWidth - (innerWidth < 650 ? 36 : 120)) / Math.max(1, r - l),
+      (canvas.clientHeight - 130 - foot) / Math.max(1, b - t)
+    )
   );
   view.x = (canvas.clientWidth - (r - l) * view.z) / 2 - l * view.z;
   view.y = (canvas.clientHeight - foot - (b - t) * view.z) / 2 - t * view.z;
@@ -5530,7 +5548,7 @@ function wire(ev, id, side, edge = null, which = 'to') {
         'stroke-width': 2 / view.z,
         'stroke-dasharray': '6 3',
         fill: 'none',
-        'marker-end': 'url(#arrow)'
+        'marker-end': arrow('#6954c6')
       });
       $('ghost').replaceChildren(line);
     },
@@ -5930,11 +5948,11 @@ function arrangePorts(el, n) {
   const other = nodes
     .filter(m => m !== n && Math.abs(m.x - r.x) < r.w + (m.w || 188) + 40 * unit && !collapsedGroup(m.id))
     .map(m => geom(m));
-  function clear(x, y) {
+  function clear(x, y, wires = true) {
     const radius = 13 * unit,
       area = { x: x - radius, y: y - radius, w: 2 * radius, h: 2 * radius };
     if (other.some(rect => overlap(area, rect))) return false;
-    for (const path of nearby) {
+    for (const path of wires ? nearby : []) {
       if (path.label?.box && overlap(area, path.label.box)) return false;
       const line = path.samples;
       for (let j = 1; j < line.length; j++) {
@@ -5956,7 +5974,9 @@ function arrangePorts(el, n) {
     const offsets = [0];
     for (let d = 24; d < span; d += 12) offsets.push(-d, d);
     if (span > 13) offsets.push(-span, span);
-    const offset = offsets.find(d => clear(x + (dy ? d * unit : 0), y + (dx ? d * unit : 0)));
+    const at = d => [x + (dy ? d * unit : 0), y + (dx ? d * unit : 0)];
+    // Best is a free spot. If arrows fill that side, sit near a corner on top of them: adding a reason must always be possible.
+    const offset = offsets.find(d => clear(...at(d))) ?? [...offsets].reverse().find(d => clear(...at(d), false));
     if (offset === undefined) {
       port.setAttribute('data-blocked', '');
       continue;
@@ -6830,24 +6850,20 @@ function exportSVG() {
       );
       textAt(root, g.title, r.x + 10, r.y + 19, { 'font-size': 12, 'font-weight': 600, fill: '#6955a3' });
     }
+  const heads = svgEl('defs', {});
+  heads.append(
+    ...[...paths.values()]
+      .map(p => p.color)
+      .filter((c, i, all) => c && all.indexOf(c) === i)
+      .map(arrowMarker)
+  );
+  root.append(heads);
   for (const child of $('edges').children) {
     if (child.getAttribute('stroke') === 'transparent') continue;
     let q = child.cloneNode(true);
     q.removeAttribute('class');
     q.removeAttribute('cursor');
     q.removeAttribute('pointer-events');
-    if (q.tagName.toLowerCase() === 'defs') {
-      const base = q.querySelector('marker');
-      q.replaceChildren();
-      for (const c of new Set(edges.map(e => familyOf(e)[0]))) {
-        const m = base.cloneNode(true);
-        m.id = 'arrow' + c.slice(1);
-        m.firstChild.setAttribute('stroke', c);
-        q.append(m);
-      }
-    }
-    for (const k of ['marker-end', 'marker-start'])
-      if (q.getAttribute(k)?.startsWith('url')) q.setAttribute(k, 'url(#arrow' + q.getAttribute('stroke').slice(1) + ')');
     root.append(q);
   }
   const ctx = document.createElement('canvas').getContext('2d');
@@ -11102,7 +11118,7 @@ function drawGhosts() {
         'stroke-width': 1.6,
         'stroke-dasharray': '3 5',
         fill: 'none',
-        'marker-end': 'url(#arrow)'
+        'marker-end': arrow(familyOf(e)[0])
       })
     );
   }
@@ -11630,7 +11646,7 @@ function templatePicture(tpl) {
         stroke: f[0],
         'stroke-width': 2.4,
         'stroke-dasharray': f[1] || 'none',
-        'marker-end': 'url(#arrow)'
+        'marker-end': arrow(f[0])
       })
     );
   }
