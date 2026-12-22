@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argument Topology</title>
+<!-- Embedded so this page needs no internet: Inter font 5.3.2 (c) The Inter Project Authors, SIL Open Font License 1.1 (openfontlicense.org), and 13 Tabler Icons 3.61.0 (c) Pawel Kuna, MIT License. -->
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+<header id="top">
+<h1 class="srOnly">Argument Topology</h1>
+<input id="name" aria-label="Map title" title="Rename this map" value="Untitled argument"><span id="saved" role="status"></span>
+<div class="grow"></div>
+<button id="add" class="topaction" title="Add a note (N)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Note</span></button>
+<button id="connect" class="topaction" title="Connect two notes (C)"><svg viewBox="0 0 24 24"><path d="M4 17 20 7m-7 0h7v7"/><circle cx="4" cy="17" r="2"/></svg><span>Connect</span></button>
+<button id="templates" class="topaction" title="Start from an argument structure"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="3" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/></svg><span>Templates</span></button>
+<button id="layout" class="topaction" title="Tidy the map automatically (L)"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 12h4m0-6v12m0-12h4m-4 12h4"/></svg><span>Tidy</span></button>
+<button id="check" class="topaction" title="Questions that strengthen your argument (K)" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></svg><span>Check</span></button>
+<button id="whatif" class="topaction" title="See what falls if an idea is wrong (X)"><svg viewBox="0 0 24 24"><path d="M3 7a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M8.600 8.600 19 19M8.600 15.400 19 5"/></svg><span>What if</span></button>
+<div class="grow"></div>
+<button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+<button id="file" class="topaction" title="Open, save and share" aria-haspopup="menu"><svg viewBox="0 0 24 24"><path d="M14 3v5h5M6 3h8l5 5v13H6z"/></svg><span>File</span></button>
+<button id="more" title="View and help" aria-label="View and help" aria-haspopup="menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
+<button id="present" class="topaction primary" title="Present step by step (P)"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.500Z"/></svg><span>Present</span></button>
+</header>
+<main id="canvas" aria-label="Argument canvas" tabindex="0"><div id="world"><div id="groups"></div><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghosts"></div><div id="notes"></div><div id="proxies"></div><svg id="guides"></svg><svg id="handles"></svg><svg id="ghost"></svg></div><div id="marquee" hidden></div><div id="empty"><strong>What do you want to argue?</strong><div><button id="startClaim">Write a claim</button><button id="startStructure">Use a structure</button><button id="startText">Type it as text</button><button id="startReading">Start from a reading</button></div></div></main>
+<div hidden id="floatBar"></div><input hidden id="inlineLabel" aria-label="Connection label"><button id="exitZen">Exit full screen</button><button hidden id="unfocus">Exit focus · Esc</button>
+<dialog id="help"><h2>Keyboard shortcuts</h2><div class="keys">
+<section><h3>Build</h3><p><kbd>N</kbd> New note</p><p><kbd>Tab</kbd> Add a reason</p><p><kbd>Enter</kbd> Add another like this</p><p><kbd>F2</kbd> Edit selected note</p><p><kbd>C</kbd> Connect</p><p><kbd>L</kbd> Tidy layout</p><p><kbd>K</kbd> Check my argument</p><p><kbd>X</kbd> What if this is wrong?</p><p><kbd>R</kbd> Reading</p></section>
+<section><h3>Move around</h3><p><kbd>← ↑ ↓ →</kbd> Next note</p><p><kbd>F</kbd> Fit to screen</p><p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Gist, reasons, all</p><p><kbd>Space</kbd> + drag to pan</p><p><kbd>M</kbd> Minimap</p><p><kbd>Ctrl F</kbd> Find</p><p><kbd>Ctrl K</kbd> All commands</p></section>
+<section><h3>Present</h3><p><kbd>P</kbd> Start presenting</p><p><kbd>→</kbd> or <kbd>Space</kbd> Next step</p><p><kbd>←</kbd> Previous step</p><p><kbd>Esc</kbd> Exit</p></section>
+<section><h3>Keep</h3><p><kbd>Ctrl S</kbd> Save file</p><p><kbd>Ctrl O</kbd> Open file</p><p><kbd>Ctrl Z</kbd> Undo</p><p><kbd>Shift</kbd> + drag to select many</p><p><kbd>Ctrl G</kbd> Group selected</p></section>
+</div><p class="label">On a Mac, use Command instead of Ctrl.</p><div class="actions"><button data-close="help" class="primary">Done</button></div></dialog>
+<dialog id="appearance"><h2>Note appearance</h2><label>Background<input type="color" id="fillColor"></label><label>Border<input type="color" id="lineColor"></label><label>Text size<input id="fontSize" type="range" min="11" max="24"></label><label>Bold<input id="boldNote" type="checkbox"></label><label>Serif<input id="serifNote" type="checkbox"></label><div class="actions"><button data-close="appearance">Cancel</button><button id="unpaint">Reset</button><button id="paint" class="primary">Apply</button></div></dialog>
+<div id="status" aria-live="polite"></div>
+<div id="bottom"><div id="depth" role="group" aria-label="How much to show" hidden><button data-depth="0" title="Only the main point (1)">Gist</button><button data-depth="1" title="The main point and its direct reasons (2)">Reasons</button><button data-depth="2" title="Every note (3)">All</button></div><div class="sep" id="depthSep" hidden></div><button id="panTool" aria-label="Pan canvas" aria-pressed="false" title="Pan (H) · Hold Space to pan temporarily"><svg viewBox="0 0 24 24"><path d="M7 12V5.8a1.6 1.6 0 0 1 3.2 0V11 3.7a1.6 1.6 0 0 1 3.2 0V11 5a1.6 1.6 0 0 1 3.2 0v7-4.4a1.6 1.6 0 0 1 3.2 0V14a7.5 7.5 0 0 1-13.5 4.5L3 13.7c-1.2-2 1-3.8 2.6-2.2L7 13Z"/></svg></button><div class="sep"></div><button id="minus" aria-label="Zoom out">−</button><button id="zoom" title="Reset zoom to 100%">100%</button><button id="plus" aria-label="Zoom in">+</button><div class="sep"></div><button id="fit" title="Fit all notes" aria-label="Fit all notes"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></div>
+<div id="minimap" hidden><svg id="miniSvg" aria-label="Canvas overview"></svg></div>
+<div id="selectionOps" hidden><span id="selectionCount"></span><button id="groupSelected" title="Bundle these notes so they can be collapsed (Ctrl+G)">Group</button><button id="frameSelected" title="Put these notes in a named argument">Move to argument</button><button id="alignSelected">Align</button><button id="copySelected">Copy</button><button id="deleteSelected" title="Delete selected notes">Delete</button></div>
+<div id="menu" class="menu" tabindex="-1" hidden></div>
+<dialog id="findDialog"><h2>Find notes</h2><div class="search-row"><input id="findQuery" placeholder="Search notes…" aria-label="Search notes"><select id="findType" aria-label="Filter note type"><option value="">All types</option></select></div><div id="findResults"></div><div class="actions"><button id="clearFilter">Clear filter</button><button id="applyFilter" class="primary">Apply filter</button><button data-close="findDialog">Close</button></div></dialog>
+<dialog id="gallery" aria-labelledby="galTitle"><div class="galHead"><h2 id="galTitle">Templates</h2><div id="galKeep" hidden><label><input type="checkbox" id="keepWords"> Use my words</label></div><div id="galMode" role="group" aria-label="Start with" hidden><button data-mode="blank">Blank</button><button data-mode="example">Example</button></div><div id="galTabs" role="group" aria-label="Show templates for"></div><button data-close="gallery" aria-label="Close">✕</button></div><div id="galMain"><div id="galBody"></div><aside id="galView" aria-label="Preview" aria-live="polite"></aside></div>
+<div class="galFoot"><span>Or start another way:</span><button id="galleryText" type="button">Type it as text</button><button id="galleryReading" type="button">From a reading</button><button id="starter" type="button">Sample map</button><span id="galPacks"></span><button id="loadExamples" type="button" title="Choose an examples or templates file (.json)">Load a file…</button></div></dialog>
+<dialog id="exchange"><h2 id="exchangeTitle">Send to an AI assistant</h2><textarea id="payload" spellcheck="false" aria-label="Argument topology data"></textarea><div id="exchangeMsg" class="label"></div><div class="actions"><button data-close="exchange">Close</button><button id="copy" class="primary">Copy prompt</button><button id="appendArg" hidden>Add alongside</button><button id="apply" class="primary" hidden>Replace map</button></div></dialog>
+<dialog id="versionDialog"><h2>Version history</h2><div id="versionSaveRow"><input id="versionName" aria-label="Version name" placeholder="Name this version (optional)" maxlength="100"><button id="saveVersion" class="primary">Save version</button></div><div id="versionMsg" role="status"></div><div id="versionList"></div><div class="actions"><input type="file" id="historyFile" accept=".json,application/json" hidden><button id="importHistory">Import history</button><button id="backupHistory">Download history</button><button data-close="versionDialog">Close</button></div></dialog>
+<div id="presenter" role="region" aria-label="Presentation controls" hidden><button id="presExit" title="Exit (Esc)">✕</button><div id="presText" aria-live="polite"></div><div id="presDots" aria-hidden="true"></div><span id="presCount"></span><button id="presFull" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button><button id="presPrev" aria-label="Previous step">←</button><button id="presNext" class="primary" aria-label="Next step">→</button></div>
+<aside id="reading" aria-label="Reading" hidden></aside>
+<aside id="review" aria-label="Check my argument" hidden></aside>
+<div id="whatBar" class="popupBox" role="region" aria-label="What if this is wrong" hidden><span id="whatText" aria-live="polite"></span><button id="whatWeak">Find the weak point</button><button id="whatReset">Reset</button><button id="whatDone" class="primary">Done</button></div>
+<div id="writer" role="region" aria-label="Guided writing" hidden><div class="wrHead"><strong id="wrType"></strong><span id="wrCount"></span><button id="wrDone" title="Stop (Esc)">Finish later</button></div><p id="wrHint"></p><textarea id="wrText" rows="2" aria-labelledby="wrType wrHint"></textarea><div class="wrRow"><button id="wrBack">← Back</button><span>Enter for the next one</span><button id="wrNext" class="primary">Next</button></div></div>
+<div id="puzzleBar" class="popupBox" role="region" aria-label="Puzzle" hidden><span id="pzText" aria-live="polite"></span><button id="pzCheck" class="primary">Check</button><button id="pzShow">Show answer</button></div>
+<div id="legend" class="popupBox" role="region" aria-label="Legend" hidden></div>
+<div id="guide" class="popupBox" role="region" aria-label="Quick guide" hidden></div>
+<div id="dropHint" hidden>Drop to open this map</div>
+<div id="announce" class="srOnly" aria-live="polite"></div>
+<input id="openInput" type="file" accept=".json,.html,application/json,text/html" hidden><input id="examplesInput" type="file" accept=".json,application/json" hidden><input id="compareInput" type="file" accept=".json,.html,application/json,text/html" hidden>
+<dialog id="askDialog"><form method="dialog"><h2 id="askTitle"></h2><p id="askText"></p><input id="askInput" maxlength="90" autocomplete="off"><div class="actions"><button type="button" id="askCancel">Cancel</button><button id="askAlt" value="alt"></button><button id="askOk" value="ok" class="primary"></button></div></form></dialog>
+<dialog id="textDialog"><h2>Type it as text</h2><p>One idea per line. Indent a line to say it belongs to the line above. Start it with <b>because</b>, <b>evidence</b>, <b>but</b> or <b>reply</b>.</p>
+<div class="textSplit"><textarea id="textInput" spellcheck="true" aria-label="Argument as text"></textarea><div id="textPreview" role="img" aria-label="Preview of the map"></div></div><div id="textMsg" class="label" role="status"></div>
+<div class="actions"><button data-close="textDialog">Cancel</button><button id="textBeside">Add beside my map</button><button id="textMake" class="primary">Make the map</button></div></dialog>
+<dialog id="mineDialog"><h2>Save as my template</h2><p>Keeps the shape of this argument, so you can start from it again.</p><label class="field">Name<input id="mineName" maxlength="60" autocomplete="off"></label><label class="field">Use it when…<input id="mineWhen" maxlength="120" autocomplete="off" placeholder="Optional"></label><label class="tickRow"><input type="checkbox" id="mineWords"> Keep my text as a worked example</label><div class="actions"><button data-close="mineDialog">Cancel</button><button id="mineSave" class="primary">Save template</button></div></dialog>
+<dialog id="shareDialog"><h2>Share as a web page</h2><p>Makes one file with this app and your map inside. Colleagues and students just open it. Nothing to install, no internet needed.</p>
+<fieldset><legend>When it opens</legend><label><input type="radio" name="shareMode" value="edit" checked> Show the map, ready to edit</label><label><input type="radio" name="shareMode" value="present"> Start the presentation</label></fieldset>
+<p id="shareReading">The reading text is included too. Check that you may share it.</p><p id="sharePuzzle">This page opens as a puzzle. The answer is stored inside it, so use it for practice rather than graded work.</p><label id="shareMine"><input type="checkbox" id="withMine" checked> Include my templates</label><label id="shareAnswers"><input type="checkbox" id="keepAnswers" checked> Include answers to the gaps, so they can be revealed</label>
+<div class="actions"><button data-close="shareDialog">Cancel</button><button id="shareGo" class="primary">Download page</button></div></dialog>
+<div id="printSheet" aria-hidden="true"></div>
+<dialog id="commands" aria-label="Command palette"><input id="cmdInput" type="search" autocomplete="off" aria-label="Search commands" placeholder="Search commands or notes…"><div id="cmdList"></div></dialog>
+<div id="peek" class="popupBox" hidden></div>
+<div id="notice" class="popupBox" role="status" hidden></div>
+<div id="layoutSample" class="popupBox" hidden></div>
+<script id="embeddedMap" type="application/json"></script>
+<script>
+{{scripts}}
+</script>
+</body>
+</html>

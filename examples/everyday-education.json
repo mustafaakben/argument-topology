@@ -1,0 +1,273 @@
+{
+ "format": "argument-examples-v1",
+ "title": "Everyday education",
+ "about": "Invented teaching examples for each template. The statements are illustrations, not sourced facts.",
+ "examples": [
+  {
+   "template": "Simple sequential",
+   "title": "Five-minute reviews",
+   "notes": {
+    "A1": "Students forget much of a lesson soon after class.",
+    "A2": "One review just before the test comes too late.",
+    "A3": "Short reviews spread over weeks bring ideas back in time.",
+    "A4": "Five minutes at the start of class is enough for this.",
+    "K": "Start each class with a five-minute review."
+   }
+  },
+  {
+   "template": "Extended sequential",
+   "title": "Roles in group work",
+   "notes": {
+    "A1": "Group projects often begin without clear roles.",
+    "A2": "Nobody is sure who should do what.",
+    "A3": "A few students take over so the work gets done.",
+    "A4": "The others contribute less each week.",
+    "A5": "They learn less from the project.",
+    "A6": "Clear roles would keep everyone involved.",
+    "K": "Agree on roles before any group project begins."
+   }
+  },
+  {
+   "template": "Necessary-condition chain",
+   "title": "Learning from feedback",
+   "notes": {
+    "A1": "Students receive feedback while they can still revise.",
+    "A2": "They have time to read it properly.",
+    "A3": "They understand what to change.",
+    "A4": "They revise their own work.",
+    "K": "Feedback leads to better writing."
+   }
+  },
+  {
+   "template": "Problem-gap-mechanism-resolution",
+   "title": "Quiet students",
+   "notes": {
+    "A1": "The same few students answer most questions.",
+    "A2": "Teachers hear only part of what the class understands.",
+    "Gap1": "We do not know what the quiet students are thinking.",
+    "Mechanism1": "Speaking first in front of everyone feels risky.",
+    "Resolution1": "Let students talk in pairs before sharing with the class.",
+    "K": "Use pair discussion before whole-class questions."
+   }
+  },
+  {
+   "template": "Independent double support",
+   "title": "Open textbooks",
+   "notes": {
+    "A1": "Printed textbooks can be expensive.",
+    "A2": "Some students wait to buy them.",
+    "A3": "They start the course without the reading.",
+    "B1": "Open textbooks can be edited.",
+    "B2": "Teachers can add local examples.",
+    "B3": "The reading fits the course better.",
+    "K": "The course should use an open textbook."
+   }
+  },
+  {
+   "template": "Independent triple support",
+   "title": "Peer tutoring",
+   "notes": {
+    "A1": "Tutors must explain ideas in their own words.",
+    "A2": "Tutoring deepens what the tutor knows.",
+    "B1": "Students can ask a peer simple questions without embarrassment.",
+    "B2": "More students get help early.",
+    "C1": "Peer sessions can run when teachers are busy.",
+    "C2": "Support is available more often.",
+    "K": "The school should set up peer tutoring."
+   }
+  },
+  {
+   "template": "Convergent support",
+   "title": "Shorter assignments",
+   "notes": {
+    "A1": "Long assignments are often started late.",
+    "B1": "Teachers need many days to mark them.",
+    "C1": "Students rarely return to a finished long assignment.",
+    "D1": "Feedback on long assignments arrives too late to use.",
+    "D2": "Shorter tasks would bring feedback sooner.",
+    "K": "Replace one long assignment with three short ones."
+   }
+  },
+  {
+   "template": "Joint support",
+   "title": "Online-only homework",
+   "notes": {
+    "A1": "All homework must be submitted online.",
+    "B1": "Some students have no internet at home.",
+    "and": "Together, these show that some students cannot submit from home.",
+    "C1": "The rule treats students unequally.",
+    "C2": "Marks would reflect internet access, not only learning.",
+    "K": "Offer another way to submit homework."
+   }
+  },
+  {
+   "template": "Accumulative support",
+   "title": "A class garden",
+   "notes": {
+    "A1": "Students see plants grow in science.",
+    "A2": "They measure and record in mathematics.",
+    "A3": "They work outdoors for part of the week.",
+    "A4": "They share responsibility for something living.",
+    "B1": "A garden gives many small benefits at once.",
+    "K": "The school should start a class garden."
+   }
+  },
+  {
+   "template": "Sufficient-pathway structure",
+   "title": "Showing understanding",
+   "notes": {
+    "A1": "A student writes a clear essay.",
+    "A2": "The essay shows understanding.",
+    "B1": "A student gives a clear talk.",
+    "B2": "The talk shows understanding.",
+    "C1": "A student builds a working model.",
+    "C2": "The model shows understanding.",
+    "or": "Any one of these is enough evidence.",
+    "K": "Let students choose how to show what they know."
+   }
+  },
+  {
+   "template": "Bifurcated",
+   "title": "Evening library hours",
+   "notes": {
+    "A1": "The library closes at six.",
+    "A2": "Students cannot use it in the evening.",
+    "A3": "Those in shared homes lose a quiet place.",
+    "A4": "Studying at home becomes harder.",
+    "B1": "Students who work in the day can only come late.",
+    "B2": "They lose access to books and computers.",
+    "K": "Keep the library open until nine."
+   }
+  },
+  {
+   "template": "Bifurcate-and-merge",
+   "title": "Phones in class",
+   "notes": {
+    "A1": "Phones sit on desks during lessons.",
+    "A2": "Each alert interrupts the owner.",
+    "A3": "The owner misses part of the task.",
+    "B1": "Neighbours notice the screen too.",
+    "B2": "The distraction spreads.",
+    "C1": "One phone can slow the whole class.",
+    "K": "Phones should stay in bags during lessons."
+   }
+  },
+  {
+   "template": "Three-branch convergence",
+   "title": "A river field trip",
+   "notes": {
+    "A1": "The class studies a river on site.",
+    "A2": "Students collect real water samples.",
+    "A3": "They practise careful measurement.",
+    "B1": "They meet people who look after the river.",
+    "B2": "They see how science is used at work.",
+    "C1": "They compare notes with other groups.",
+    "C2": "They practise explaining results.",
+    "D1": "One visit builds skill, purpose and communication.",
+    "K": "The river visit belongs in the course."
+   }
+  },
+  {
+   "template": "Sequential with branches",
+   "title": "Clear marking guides",
+   "notes": {
+    "A1": "The teacher shares the marking guide in advance.",
+    "A2": "Students know what good work looks like.",
+    "A3": "They plan with the goal in mind.",
+    "B1": "They can check their own drafts.",
+    "C1": "They can give each other useful comments.",
+    "D1": "Planning, checking and discussion all improve.",
+    "K": "Share marking guides before the work begins."
+   }
+  },
+  {
+   "template": "Parallel mechanisms",
+   "title": "A walk before class",
+   "notes": {
+    "A1": "The class takes a short walk before the lesson.",
+    "A2": "Moving helps students wake up.",
+    "A3": "They begin the lesson alert.",
+    "B1": "Walking together gives time to talk.",
+    "B2": "They feel more at ease in group work.",
+    "C1": "Being outside offers a break from screens.",
+    "C2": "They return ready to focus.",
+    "K": "A short walk is a good start to the lesson."
+   }
+  },
+  {
+   "template": "Multi-stage branch-and-merge",
+   "title": "Student-led discussion",
+   "notes": {
+    "A1": "Students prepare their own discussion questions.",
+    "A2": "They read the text more closely.",
+    "A3": "They arrive with something to say.",
+    "B1": "They choose issues they care about.",
+    "B2": "They listen with more interest.",
+    "C1": "The discussion becomes more thoughtful.",
+    "C2": "Students remember the main ideas.",
+    "D1": "Students learn to disagree politely.",
+    "E1": "The class gains knowledge and better habits.",
+    "K": "Let students lead one discussion each week."
+   }
+  },
+  {
+   "template": "Conditional branch",
+   "title": "Using AI for homework",
+   "notes": {
+    "A1": "Students can now ask AI for help at any time.",
+    "A2": "Its value depends on how it is used.",
+    "Condition1": "If students ask it to explain a step",
+    "A3": "They still do the thinking themselves.",
+    "K": "AI help supports learning.",
+    "Condition2": "If students copy the full answer",
+    "B1": "They skip the practice they need.",
+    "Alt": "AI help gets in the way of learning."
+   }
+  },
+  {
+   "template": "Counterargument-and-resolution",
+   "title": "Later school start",
+   "notes": {
+    "A1": "Many teenagers find early mornings difficult.",
+    "A2": "A later start would help them arrive rested.",
+    "Counter1": "Many parents leave for work early.",
+    "Challenge": "A later start leaves some students without supervision.",
+    "Resolution1": "Open the building early with a supervised study room.",
+    "Reconciliation": "Families keep their routine while lessons start later.",
+    "K": "Start lessons later and keep the building open early."
+   }
+  },
+  {
+   "template": "Nested argument",
+   "title": "Learning a language by talking",
+   "notes": {
+    "A1": "Language students want to speak with confidence.",
+    "A2": "Confidence comes from regular practice.",
+    "A3": "Speaking practice works best in small groups.",
+    "A4": "Class time should make room for small groups.",
+    "K": "Give half of each language lesson to small-group talk.",
+    "B1": "Each student gets more turns to speak.",
+    "B2": "Mistakes feel less public.",
+    "B3": "Partners can ask follow-up questions."
+   }
+  },
+  {
+   "template": "Integrated multi-chain",
+   "title": "Project-based learning",
+   "notes": {
+    "A1": "Projects start from a real question.",
+    "A2": "Students see why the topic matters.",
+    "A3": "They are more willing to keep working.",
+    "B1": "Projects need several skills at once.",
+    "B2": "Students connect ideas across subjects.",
+    "B3": "They understand each subject better.",
+    "C1": "Projects end with something to show.",
+    "C2": "Students take pride in the result.",
+    "Counter1": "Some students may let others do the work.",
+    "Resolution1": "Give each student one part to explain alone.",
+    "D1": "Well-planned projects build effort, understanding and pride.",
+    "K": "Include one project in every course."
+   }
+  }
+ ]
+}
