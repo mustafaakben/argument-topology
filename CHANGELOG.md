@@ -2,6 +2,10 @@
 
 What changed, newest first. Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- The five Walton argument schemes are approved and no longer a draft.
+
 ## 1.0.0 · 2026-12-22
 
 The first public version.

@@ -45,13 +45,13 @@ The [format reference](docs/FORMAT.md) lists the remaining terms.
 | | |
 |---|---|
 | **For students** | [The application](https://mustafaakben.github.io/argument-topology/) and [how to write a map](docs/FORMAT.md) |
-| **For teachers** | [Worked examples](examples/everyday-education.json) and [argumentation schemes](examples/walton-schemes.json) (draft) |
+| **For teachers** | [Worked examples](examples/everyday-education.json) and [argumentation schemes](examples/walton-schemes.json) |
 | **For AI agents** | [Skill and map checker](skills/argument-map/SKILL.md) |
 | **For contributors** | [Working guide](AGENTS.md), [tasks](TASKS.md) and [changelog](CHANGELOG.md) |
 
 ## Teaching materials
 
-[Twenty worked examples](examples/everyday-education.json) accompany the built-in templates. They were composed for practice and are not sourced claims. A [draft set of five argumentation schemes](examples/walton-schemes.json), with critical questions adapted from Walton, Reed and Macagno (2008), can be loaded in the same way through **Templates → Load a file**.
+[Twenty worked examples](examples/everyday-education.json) accompany the built-in templates. They were composed for practice and are not sourced claims. A [set of five argumentation schemes](examples/walton-schemes.json), with critical questions adapted from Walton, Reed and Macagno (2008), can be loaded in the same way through **Templates → Load a file**.
 
 Any map can also be issued as a reconstruction exercise. The exercise file contains its own solution and is unsuitable for graded work.
 
